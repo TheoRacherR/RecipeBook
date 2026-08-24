@@ -1,6 +1,16 @@
 import { MonthEnum } from "@enums/Calendar.enum";
 import type { DayInterface } from "@models/Canlendar.model";
 
+export const weekList = [
+  'Lundi',
+  'Mardi',
+  'Mercredi',
+  'Jeudi',
+  'Vendredi',
+  'Samedi',
+  'Dimanche',
+]
+
 export const getCalendarDays = (dateToCalculate: Date) => {
   const nbDays = knowNbDays(dateToCalculate, 0);
   const nbDaysPreviousMonth = knowNbDays(dateToCalculate, -1);

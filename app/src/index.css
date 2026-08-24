@@ -22,3 +22,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 @media (max-width: 767px) { .day-cell { min-height: 72px; } }
+
+main {
+  background-color: #ffffff99 !important;
+  min-height: 100vh;
+}
