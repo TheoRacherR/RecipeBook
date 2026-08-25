@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
-import './index.css'
+import './assets/index.css'
 import { PageHome } from '@pages/PageHome'
 import { PageNewRecipe } from '@pages/PageNewRecipe'
 import { PageIngredient } from '@pages/PageIngredient'

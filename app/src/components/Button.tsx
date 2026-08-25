@@ -1,6 +1,6 @@
 import { ButtonShapeEnum, ButtonSizeEnum, type ButtonTypeEnum } from "@enums/Button.enum";
 import { ButtonShapeType, ButtonSizeType, ButtonStyleType } from "@utils/cleButton.utils";
-import type { JSX } from "react/jsx-runtime";
+import { type JSX } from "react";
 
 interface ButtonProps {
   children: string | JSX.Element | JSX.Element[];

@@ -3,6 +3,7 @@ import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
 import { RecipeCard } from "@components/Recipe/RecipeCard";
 import { CategoryEnum } from "@enums/Categories.enum";
+import { Input } from "@components/Input";
 
 export const PageListRecipe = () => {
   return (
@@ -12,27 +13,26 @@ export const PageListRecipe = () => {
         <section id="recettes" className="max-w-6xl mx-auto px-6 pt-14 pb-6">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <TitlePage title="Vos recettes" label="Le classeur" />
-            <div className="relative w-full my-auto md:w-72">
-              <svg
-                className="absolute left-4 top-[68%] -translate-y-1/2"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#1B5C48"
-                stroke-width="2"
-                opacity="0.5"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <input
-                id="search-input"
-                type="text"
-                placeholder="Rechercher une recette…"
-                className="w-full bg-(--card) border border-(--border) rounded-full pl-10 pr-4 py-2.5 text-sm placeholder:text-(--ink)/40 focus:border-(--accent) transition-colors"
-              />
-            </div>
+            <Input
+              nativeOptions={{
+                placeholder: 'Rechercher une recette…'
+              }}
+              icon={
+                <svg
+                  className="absolute left-4 top-[68%] -translate-y-1/2"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#1B5C48"
+                  stroke-width="2"
+                  opacity="0.5"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              }
+            />
           </div>
 
           {/* <!-- Filtres par tag --> */}

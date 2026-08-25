@@ -112,8 +112,8 @@ export const PageNewRecipe = () => {
               <div id="ingredient-list" className="space-y-3">
                 <div className="ingredient-row grid grid-cols-[80px_110px_1fr_36px] gap-3 items-center">
                   <Input
-                    className="rounded-full! py-2! text-sm!"
                     nativeOptions={{
+                      className: "rounded-full! py-2! text-sm!",
                       type: "number",
                       placeholder: "Qté",
                     }}

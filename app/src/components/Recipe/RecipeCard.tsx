@@ -9,7 +9,7 @@ interface RecipeCardProps {
 
 export const RecipeCard = ({ title, recipeType, duration, description, nbPerson, level }: RecipeCardProps) => {
   return (
-    <article className="recipe-(--card) relative bg-(--card) border border-(--border) rounded-[28px] pt-8 pb-5 px-6 hover:shadow-[0_10px_28px_-10px_rgba(27,92,72,0.25)] hover:-translate-y-0.5 transition-all">
+    <article className="relative bg-(--card) border border-(--border) rounded-[28px] pt-8 pb-5 px-6 hover:shadow-[0_10px_28px_-10px_rgba(27,92,72,0.25)] hover:-translate-y-0.5 transition-all">
       <div className="flex justify-between">
         <p className="text-[11px] uppercase tracking-wider text-(--accent) font-semibold mb-1">{recipeType} · {duration} min</p>
         <div className="shadow-[0_2px_6px_rgba(253,150,83,0.35)] w-3 h-3 rounded-full bg-(--accent)"></div>

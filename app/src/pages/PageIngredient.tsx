@@ -1,11 +1,11 @@
 import { Button } from "@components/Button";
-import { ButtonDelete } from "@components/ButtonDelete";
 import { Input } from "@components/Input";
 import { TitlePage } from "@components/TitlePage";
 import { ButtonTypeEnum } from "@enums/Button.enum";
 import { UnityEnum } from "@enums/Unity.enum";
 import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
+import { Table } from "@components/Table";
 
 export const PageIngredient = () => {
   return (
@@ -64,9 +64,11 @@ export const PageIngredient = () => {
         </div>
 
         <section id="recettes" className="max-w-6xl mx-auto px-6 pb-6">
-          <div className="flex justify-end">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <div className="relative w-full my-auto md:w-72">
+          <Input
+              nativeOptions={{
+                placeholder: 'Rechercher un ingrédient…'
+              }}
+              icon={
                 <svg
                   className="absolute left-4 top-[68%] -translate-y-1/2"
                   width="16"
@@ -80,38 +82,19 @@ export const PageIngredient = () => {
                   <circle cx="11" cy="11" r="7" />
                   <path d="m21 21-4.3-4.3" />
                 </svg>
-                <input
-                  id="search-input"
-                  type="text"
-                  placeholder="Rechercher une recette…"
-                  className="w-full bg-(--card) border border-(--border) rounded-full pl-10 pr-4 py-2.5 text-sm placeholder:text-(--ink)/40 focus:border-(--accent) transition-colors"
-                />
-              </div>
-            </div>
-          </div>
+              }
+            />
         </section>
 
         <section className="max-w-6xl mx-auto px-6 pb-20">
-          <table className="bg-(--card) w-full border border-(--border) rounded-[28px] divide-y divide-(--border) overflow-hidden">
-            <tr className="grid grid-cols-[1fr_140px_100px_60px] px-6 py-3 text-xs font-semibold uppercase tracking-wide text-(--ink)/40 text-left">
-              <th scope="col">Nom</th>
-              <th scope="col">Catégorie</th>
-              <th scope="col">Unité</th>
-              <th scope="col"></th>
-            </tr>
-            <tr className="ingredient-item grid grid-cols-[1fr_140px_100px_60px] px-6 py-3 items-center text-sm hover:bg-(--bg)/60">
-              <th scope="row" className="font-medium text-left">Farine</th>
-              <td className="text-(--ink)/60">Épicerie</td>
-              <td className="text-(--ink)/60">g</td>
-              <ButtonDelete />
-            </tr>
-            <tr className="ingredient-item grid grid-cols-[1fr_140px_100px_60px] px-6 py-3 items-center text-sm hover:bg-(--bg)/60">
-              <th className="font-medium text-left">Farine</th>
-              <td className="text-(--ink)/60">Épicerie</td>
-              <td className="text-(--ink)/60">g</td>
-              <ButtonDelete />
-            </tr>
-          </table>
+          <Table
+            headTable={['Nom', 'Catégorie', 'Unité']}
+            ingredientList={[
+              { title: "Farine", category: "Épicerie", unity: "g" },
+              { title: "Farine", category: "Épicerie", unity: "g" },
+            ]}
+            itemDeletable
+          />
         </section>
       </main>
       <Footer />
