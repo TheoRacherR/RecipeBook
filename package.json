@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "docker": "docker compose --env-file .env up",
+    "docker:down": "docker compose --env-file .env down"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.0.1",
+    "@commitlint/config-conventional": "^21.0.1"
+  }
+}

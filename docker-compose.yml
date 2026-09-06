@@ -1,0 +1,68 @@
+services:
+  app:
+    container_name: react-RecipeBook
+    build: 
+      context: ./app
+      dockerfile: Dockerfile
+      target: ${IMG:-dev_img}
+    volumes:
+      - ./app/src:/app/src
+    ports:
+      - "${REACT_PORT:-5173}:5173"
+    environment:
+      WATCHPACK_POLLING: ${NODE_ENV:-development}
+      CHOKIDAR_USEPOLLING: "true"
+    networks:
+      - front
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    
+  back:
+    container_name: nest-RecipeBook
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+      target: ${IMG:-dev_img}
+    ports:
+      - "${NEST_PORT:-3333}:3333"
+    environment:
+      - DB_TYPE=${DB_TYPE:-postgres}
+      - PG_HOST=${PG_HOST:-db}
+      - PG_USER=${PG_USER:-postgres}
+      - PG_PASSWORD=${PG_PASSWORD:-postgres}
+      - PG_DB=${PG_DB:-recipebook}
+      - PG_PORT=${PG_PORT:-5432}
+      - NODE_ENV=${NODE_ENV:-development}
+    restart: unless-stopped
+    depends_on:
+      - db
+    networks:
+      - front
+      - back
+    volumes:
+      - pgdata:/home/node
+
+  db:
+    container_name: db-RecipeBook
+    image: postgres:16
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    environment:
+      - POSTGRES_USER=${PG_USER:-postgres}
+      - POSTGRES_PASSWORD=${PG_PASSWORD:-postgres}
+      - POSTGRES_DB=${PG_DB:-recipebook}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - back
+    restart: unless-stopped
+
+volumes:
+  pgdata: {}
+
+networks:
+  front:
+    driver: bridge
+  back:
+    driver: bridge
