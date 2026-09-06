@@ -11,6 +11,7 @@ export const routeUtils = [
     relatedRoute: [
       path.listRecipe,
       path.newRecipe,
+      path.home,
     ]
   },
   {

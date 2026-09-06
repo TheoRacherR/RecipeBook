@@ -6,6 +6,8 @@ import { ButtonSizeEnum, ButtonTypeEnum } from "@enums/Button.enum";
 import { UnityEnum } from "@enums/Unity.enum";
 import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
+import { InputSelector } from "@components/InputSelector";
+import { ButtonAdd } from "@components/ButtonAdd";
 
 export const PageNewRecipe = () => {
   return (
@@ -47,6 +49,7 @@ export const PageNewRecipe = () => {
                 <div>
                   <Input
                     label="Personnes"
+                    className="w-fit!"
                     nativeOptions={{
                       type: "number",
                       min: "1",
@@ -57,14 +60,17 @@ export const PageNewRecipe = () => {
                 <div>
                   <Input
                     label="Préparation"
+                    className="w-fit!"
                     nativeOptions={{
                       type: "text",
+                      placeholder: "55 min"
                     }}
                   />
                 </div>
                 <div>
                   <Input
                     label="Cuisson"
+                    className="w-fit!"
                     nativeOptions={{
                       type: "text",
                       placeholder: "35 min"
@@ -84,9 +90,8 @@ export const PageNewRecipe = () => {
               </div>
             </div>
 
-            <div className="border-t-[1.5px_dashed_#1B5C48] opacity-20"></div>
+            <div className="border-t-[1.5px] border-dashed border-[#1B5C48] opacity-20"></div>
 
-            {/* <!-- Ingrédients dynamiques --> */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-(--ink)/50">
@@ -110,10 +115,10 @@ export const PageNewRecipe = () => {
               </div>
 
               <div id="ingredient-list" className="space-y-3">
-                <div className="ingredient-row grid grid-cols-[80px_110px_1fr_36px] gap-3 items-center">
+                <div className="flex gap-3 items-center">
                   <Input
+                    className="w-30!"
                     nativeOptions={{
-                      className: "rounded-full! py-2! text-sm!",
                       type: "number",
                       placeholder: "Qté",
                     }}
@@ -123,17 +128,13 @@ export const PageNewRecipe = () => {
                       <option value={item}>{item}</option>
                     ))}
                   </select>
-                  <select className="rounded-full! text-sm! bg-(--bg)/50 border border-(--border) px-3 py-2 focus:border-(--accent)">
-                    {Object.values(UnityEnum).map((item) => (
-                      <option value={item}>{item}</option>
-                    ))}
-                  </select>
-                  <ButtonDelete />
+                  <InputSelector classNameDiv="w-[stretch]!" className="w-full!" nativeOptions={{}}/>
+                  <ButtonAdd />
                 </div>
               </div>
             </div>
 
-            <div className="border-t-[1.5px_dashed_#1B5C48] opacity-20"></div>
+            <div className="border-t-[1.5px] border-dashed border-[#1B5C48] opacity-20"></div>
 
             {/* <!-- Étapes dynamiques --> */}
             <div className="space-y-4">
@@ -172,6 +173,39 @@ export const PageNewRecipe = () => {
                 </div>
               </div>
             </div>
+
+            <div className="border-t-[1.5px] border-dashed border-[#1B5C48] opacity-20"></div>
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold uppercase tracking-wide text-(--ink)/50">
+                    Tags
+                  </h3>
+                </div>
+
+                <div id="ingredient-list" className="space-y-3">
+                  <div className="flex gap-3 items-center">
+                    <Input
+                      nativeOptions={{
+                        type: "text",
+                        placeholder: "Qté",
+                      }}
+                    />
+                    <InputSelector
+                      nativeOptions={{
+                        type: "text",
+                        placeholder: "Qté",
+                      }}
+                    />
+                    <select className="bg-(--bg)/50 border border-(--border) rounded-full px-3 py-2 text-sm focus:border-(--accent)">
+                      {Object.values(UnityEnum).map((item) => (
+                        <option value={item}>{item}</option>
+                      ))}
+                    </select>
+                    <ButtonDelete />
+                  </div>
+                </div>
+              </div>
 
             <div className="pt-2 flex items-center gap-3">
               <Button type={ButtonTypeEnum.SECONDARY} size={ButtonSizeEnum.LARGE}>

@@ -13,7 +13,7 @@ export const Header = () => {
         </Link>
         <nav className="hidden md:flex items-center gap-2 text-sm font-medium">
           {routeUtils.map((item, index) => (
-            <Link to={item.mainRoute} key={`menu_item_${index}`} className={`rounded-full px-3 py-1.5 hover:text-(--accent) hover:bg-(--ink)/30 transition-colors ${item.mainRoute === location.pathname && 'text-(--accent) bg-(--ink)/30'}`}>{item.label}</Link>
+            <Link to={item.mainRoute} key={`menu_item_${index}`} className={`rounded-full px-3 py-1.5 hover:text-(--accent) hover:bg-(--ink)/30 transition-colors ${(item.mainRoute === location.pathname || item.relatedRoute.includes(location.pathname)) && 'text-(--accent) bg-(--ink)/30'}`}>{item.label}</Link>
           ))}
         </nav>
         <Link to={path.newRecipe} className="text-sm font-semibold bg-(--ink) text-(--bg)! px-5 py-2.5 rounded-full hover:bg-(--accent) transition-colors">
