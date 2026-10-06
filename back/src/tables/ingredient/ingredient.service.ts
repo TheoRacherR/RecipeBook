@@ -1,26 +1,39 @@
 import { Injectable } from '@nestjs/common';
-import { CreateIngredientDto } from './dto/create-ingredient.dto';
-import { UpdateIngredientDto } from './dto/update-ingredient.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Ingredient } from '@ingredient/entities/ingredient.entity';
+import { Repository } from 'typeorm';
+import { ReturnMessageType } from '@models/Global.model';
+import { outputCreationIngredientMessage, outputRemoveIngredient } from '@/mock/ingredient.mock';
+import { TypeIngredientDto } from '@ingredient/dto/type-ingredient.dto';
+import { CreateIngredientDto } from '@ingredient/dto/create-ingredient.dto';
 
 @Injectable()
 export class IngredientService {
-  create(createIngredientDto: CreateIngredientDto) {
-    return 'This action adds a new ingredient';
-  }
+  constructor(
+    @InjectRepository(Ingredient)
+    private ingredientRepository: Repository<Ingredient>,
+  ) {}
 
-  findAll() {
-    return `This action returns all ingredient`;
-  }
+  create = async (
+    createIngredientDto: CreateIngredientDto,
+  ): Promise<ReturnMessageType> => {
+    await this.ingredientRepository.insert(createIngredientDto);
+    return { message: outputCreationIngredientMessage.message };
+  };
 
-  findOne(id: number) {
-    return `This action returns a #${id} ingredient`;
-  }
+  findAll = async (): Promise<TypeIngredientDto[]> => {
+    return await this.ingredientRepository.find({
+      select: {
+        id: true,
+        nom: true,
+        unity: true,
+        category: true,
+      }
+    });
+  };
 
-  update(id: number, updateIngredientDto: UpdateIngredientDto) {
-    return `This action updates a #${id} ingredient`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} ingredient`;
-  }
+  remove = async (id: string): Promise<ReturnMessageType> => {
+    await this.ingredientRepository.delete(id);
+    return outputRemoveIngredient(id);
+  };
 }

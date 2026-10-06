@@ -1,34 +1,21 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { CategoryService } from './category.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { Controller, Get, HttpStatus, HttpException } from '@nestjs/common';
+import { CategoryService } from '@category/category.service';
+import { ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { TypeCategoryDto } from '@category/dto/type-category.dto';
 
 @Controller('category')
 export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}
 
-  @Post()
-  create(@Body() createCategoryDto: CreateCategoryDto) {
-    return this.categoryService.create(createCategoryDto);
-  }
-
   @Get()
-  findAll() {
-    return this.categoryService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.categoryService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
-    return this.categoryService.update(+id, updateCategoryDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.categoryService.remove(+id);
+  @ApiOperation({ summary: 'Récupération des recettes par liste' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès' })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
+  async findAll (): Promise<TypeCategoryDto[]> {
+    try {
+      return await this.categoryService.findAllLimitedType();
+    } catch (e) {
+      throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 }

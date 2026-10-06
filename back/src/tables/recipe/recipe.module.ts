@@ -6,9 +6,10 @@ import { Recipe } from '@recipe/entities/recipe.entity';
 import { CategoryModule } from '@category/category.module';
 import { TagModule } from '@tag/tag.module';
 import { DayCalendarModule } from '@day-calendar/day-calendar.module';
+import { StepModule } from '@step/step.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Recipe]), CategoryModule, TagModule, DayCalendarModule],
+  imports: [TypeOrmModule.forFeature([Recipe]), CategoryModule, TagModule, DayCalendarModule, StepModule],
   controllers: [RecipeController],
   providers: [RecipeService],
   exports: [RecipeService],

@@ -1,9 +1,21 @@
-import { DifficulteEnum } from "@enum/Difficulte.enum";
-import { Category } from "@category/entities/category.entity";
-import { UnityEnum } from "@enum/Unity.enum";
-import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-import { Tag } from "@tag/entities/tag.entity";
-import { DayCalendar } from "@day-calendar/entities/day-calendar.entity";
+import { DifficulteEnum } from '@enum/Difficulte.enum';
+import { Category } from '@category/entities/category.entity';
+import { UnityEnum } from '@enum/Unity.enum';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinTable,
+  ManyToMany,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { Tag } from '@tag/entities/tag.entity';
+import { DayCalendar } from '@day-calendar/entities/day-calendar.entity';
+import { Ingredient } from '@ingredient/entities/ingredient.entity';
+import { Step } from '@/tables/step/entities/step.entity';
+import { Min } from '@nestjs/class-validator';
 
 @Entity()
 export class Recipe {
@@ -17,13 +29,16 @@ export class Recipe {
   description: string;
 
   @Column()
-  nombrePersonne: number;
+  @Min(1)
+  numberPeople: number;
 
   @Column()
-  tempsPreparation: number;
+  @Min(1)
+  preparationTime: number;
 
   @Column()
-  tempsCuisson: number;
+  @Min(1)
+  cookingTime: number;
 
   @Column({ type: 'enum', enum: DifficulteEnum })
   difficulte: DifficulteEnum;
@@ -38,11 +53,15 @@ export class Recipe {
   updated_at: Date;
 
   // ------------ RELATIONS ------------
-  @ManyToMany(() => Category)
-  @JoinTable()
+  @ManyToMany(() => Category, { eager: true })
+  @JoinTable({ name: 'category_id' })
   category: Category[];
 
-  @OneToMany(() => Tag, (tags) => tags.recipe)
+  @ManyToMany(() => Ingredient, { eager: true })
+  @JoinTable({ name: 'ingredient_id' })
+  ingredient: Ingredient[];
+
+  @OneToMany(() => Tag, (tags) => tags.recipe, { eager: true })
   tags: Tag[];
 
   @OneToMany(() => DayCalendar, (day) => day.recipeLunch)
@@ -50,4 +69,7 @@ export class Recipe {
 
   @OneToMany(() => DayCalendar, (day) => day.recipeEvening)
   dayEvening: DayCalendar[];
+
+  @OneToMany(() => Step, (step) => step.recipe, { eager: true, cascade: true })
+  step: Step[];
 }

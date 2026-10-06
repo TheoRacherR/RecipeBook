@@ -8,12 +8,6 @@ export class DayCalendar {
 
   @Column()
   date: Date
-  
-  // @Column()
-  // recipeLunch: Recipe;
-
-  // @Column()
-  // recipeEvening: Recipe;
 
   @CreateDateColumn()
   created_at: Date;
@@ -22,9 +16,9 @@ export class DayCalendar {
   updated_at: Date;
 
   // ------------ RELATIONS ------------
-  @ManyToOne(() => Recipe, (recipeLunch) => recipeLunch.dayLunch)
+  @ManyToOne(() => Recipe, (recipeLunch) => recipeLunch.dayLunch, { eager: true })
   recipeLunch: Recipe;
 
-  @ManyToOne(() => Recipe, (recipeEvening) => recipeEvening.dayEvening)
+  @ManyToOne(() => Recipe, (recipeEvening) => recipeEvening.dayEvening, { eager: true })
   recipeEvening: Recipe;
 }

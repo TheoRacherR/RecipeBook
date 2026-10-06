@@ -13,8 +13,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         username: configService.getOrThrow('PG_USER'),
         password: configService.getOrThrow('PG_PASSWORD'),
         autoLoadEntities: true,
-        synchronize:
-          configService.getOrThrow('NODE_ENV') === 'dev' ? true : false,
+        synchronize: ['dev', 'development'].includes(
+          configService.getOrThrow('NODE_ENV'),
+        ),
       }),
       inject: [ConfigService],
     }),

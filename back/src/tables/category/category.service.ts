@@ -1,26 +1,35 @@
 import { Injectable } from '@nestjs/common';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Category } from '@category/entities/category.entity';
+import { In, Repository } from 'typeorm';
+import { TypeCategoryDto } from '@category/dto/type-category.dto';
+import { stringify } from 'querystring';
 
 @Injectable()
 export class CategoryService {
-  create(createCategoryDto: CreateCategoryDto) {
-    return 'This action adds a new category';
-  }
+  constructor(
+    @InjectRepository(Category)
+    private categoryRepository: Repository<Category>,
+  ) {}
 
-  findAll() {
-    return `This action returns all category`;
-  }
+  findAllLimitedType = async (): Promise<TypeCategoryDto[]> => {
+    return await this.categoryRepository.find({
+      select: {
+        id: true,
+        nom: true,
+        type: true,
+      }
+    });
+  };
 
-  findOne(id: number) {
-    return `This action returns a #${id} category`;
-  }
-
-  update(id: number, updateCategoryDto: UpdateCategoryDto) {
-    return `This action updates a #${id} category`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} category`;
-  }
+  findAllByIds = async (ids: string[]): Promise<TypeCategoryDto[]> => {
+    return await this.categoryRepository.find({
+      select: {
+        id: true,
+        nom: true,
+        type: true,
+      },
+      where: { id: In(ids) } },
+    );
+  };
 }

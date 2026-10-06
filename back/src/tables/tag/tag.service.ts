@@ -1,26 +1,25 @@
 import { Injectable } from '@nestjs/common';
-import { CreateTagDto } from './dto/create-tag.dto';
-import { UpdateTagDto } from './dto/update-tag.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Tag } from '@tag/entities/tag.entity';
+import { Repository } from 'typeorm';
+import { ReturnMessageType } from '@models/Global.model';
+import { outputRemoveTag } from '@/mock/tag.mock';
+import { CreateTagDto } from '@tag/dto/create-tag.dto';
 
 @Injectable()
 export class TagService {
-  create(createTagDto: CreateTagDto) {
-    return 'This action adds a new tag';
-  }
+  constructor(
+    @InjectRepository(Tag)
+    private tagRepository: Repository<Tag>,
+  ) {}
 
-  findAll() {
-    return `This action returns all tag`;
-  }
+  create = async (createTagDto: CreateTagDto): Promise<CreateTagDto & Tag> => {
+    const creation = await this.tagRepository.save(createTagDto);
+    return creation;
+  };
 
-  findOne(id: number) {
-    return `This action returns a #${id} tag`;
-  }
-
-  update(id: number, updateTagDto: UpdateTagDto) {
-    return `This action updates a #${id} tag`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} tag`;
-  }
+  remove = async (id: string): Promise<ReturnMessageType> => {
+    await this.tagRepository.delete(id);
+    return outputRemoveTag(id);
+  };
 }

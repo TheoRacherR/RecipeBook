@@ -1,34 +1,72 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { RecipeService } from './recipe.service';
-import { CreateRecipeDto } from './dto/create-recipe.dto';
-import { UpdateRecipeDto } from './dto/update-recipe.dto';
+import { Controller, Post, Body, Param, Delete, HttpException, HttpStatus } from '@nestjs/common';
+import { RecipeService } from '@recipe/recipe.service';
+import { CreateRecipeDto } from '@recipe/dto/create-recipe.dto';
+import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { outputCreationRecipeMessage, outputRemoveRecipe } from '@/mock/recipe.mock';
+import { editByCategoryRecipe, resizeArrayRecipe } from '@utils/shared';
+import { ParamsRecipeDto } from '@recipe/dto/params-recipe.dto';
+import { ReturnDataRecipeDto } from '@recipe/dto/return-data-recipe.dto';
+import { TypeRecipeDto } from '@recipe/dto/type-recipe.dto';
+import { ReturnMessageType } from '@models/Global.model';
 
 @Controller('recipe')
 export class RecipeController {
   constructor(private readonly recipeService: RecipeService) {}
 
   @Post()
-  create(@Body() createRecipeDto: CreateRecipeDto) {
-    return this.recipeService.create(createRecipeDto);
+  @ApiOperation({ summary: 'Création d\'une recette' })
+  @ApiBody({ type: CreateRecipeDto })
+  @ApiResponse({ status: HttpStatus.CREATED, description: outputCreationRecipeMessage.message })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
+  async create(@Body() createRecipeDto: CreateRecipeDto): Promise<ReturnMessageType> {
+    try {
+      return this.recipeService.create(createRecipeDto);
+    } catch (e) {
+      throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @Get()
-  findAll() {
-    return this.recipeService.findAll();
+  @Post('/liste')
+  @ApiOperation({ summary: 'Récupération des recettes par liste' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès' })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
+  async findAllByParams (@Body() params: ParamsRecipeDto): Promise<ReturnDataRecipeDto> {
+    try {
+      const allRecipes = await this.recipeService.findAll();
+      return {
+        params,
+        data: editByCategoryRecipe(resizeArrayRecipe(allRecipes, params))
+      }
+    } catch (e) {
+      throw new HttpException(`Error: ${e}`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.recipeService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateRecipeDto: UpdateRecipeDto) {
-    return this.recipeService.update(+id, updateRecipeDto);
+  @Post('/recherche/:text')
+  @ApiOperation({ summary: 'Recherche des recettes par le texte' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès' })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
+  async findAllByText (@Param('text') text: string, @Body() params: ParamsRecipeDto): Promise<ReturnDataRecipeDto> { //@Body('text') text: string, @Body('params') params: ParamsRecipeDto
+    try {
+      const recipies = await this.recipeService.findAllByText(text);
+      return {
+        params,
+        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params)),
+      };
+    } catch (e) {
+      throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
   @Delete(':id')
+  @ApiOperation({ summary: 'Suppression d\'une recette' })
+  @ApiResponse({ status: 200, description: outputRemoveRecipe('uuid').message })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   remove(@Param('id') id: string) {
-    return this.recipeService.remove(+id);
+    try {
+      return this.recipeService.remove(id);
+    } catch (e) {
+      throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 }
