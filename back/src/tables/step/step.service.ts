@@ -1,5 +1,5 @@
 import { outputRemoveStep } from '@/mock/step.mock';
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Step } from '@step/entities/step.entity';
@@ -13,11 +13,13 @@ export class StepService {
     private stepRepository: Repository<Step>,
   ) {}
 
-  create = async (createStepDto: CreateStepDto): Promise<CreateStepDto & Step> => {
+  create = async (
+    createStepDto: CreateStepDto,
+  ): Promise<CreateStepDto & Step> => {
     return await this.stepRepository.save(createStepDto);
   };
-  
-  remove = async (id: string): Promise<ReturnMessageType> => {
+
+  remove = async (id: string): Promise<ReturnMessageTypeDto> => {
     await this.stepRepository.delete(id);
     return outputRemoveStep(id);
   };

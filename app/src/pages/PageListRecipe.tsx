@@ -2,10 +2,48 @@ import { TitlePage } from "@components/TitlePage";
 import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
 import { RecipeCard } from "@components/Recipe/RecipeCard";
-import { CategoryEnum } from "@enums/Categories.enum";
 import { Input } from "@components/Input";
+import { useDispatch, useSelector } from "@config/store/store";
+import { selectRecipeListeRecettesParTexte } from "@config/store/slice/recipe/recipeSelectors";
+import { recupererRecettesParTexteThunk } from "@config/store/slice/recipe/recipeThunks";
+import { useEffect, useState } from "react";
+import { selectCategoryListeCategories } from "@config/store/slice/catgeory/categorySelectors";
+import { recupererListeCategoriesThunk } from "@config/store/slice/catgeory/catgeoryThunks";
 
 export const PageListRecipe = () => {
+  const dispatch = useDispatch();
+  const categoriesListe = useSelector(selectCategoryListeCategories) ?? [];
+  const recetteListe = useSelector(selectRecipeListeRecettesParTexte);
+
+  const [texteRecherche, setTexteRecherche] = useState<string>("");
+  const [categoryRecherche, setCategoryRecherche] = useState<string[]>([]);
+
+  const rechercherListesRecettes = () => {
+    dispatch(
+      recupererRecettesParTexteThunk({
+        texte: texteRecherche ?? "",
+        params: { category: categoryRecherche, page: 1, size: 10 },
+      }),
+    );
+  }
+  const rechercherListesCategories = () => {
+    dispatch(
+      recupererListeCategoriesThunk(),
+    );
+  }
+
+  useEffect(() => {
+    rechercherListesRecettes();
+    rechercherListesCategories(); //TODO
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      rechercherListesRecettes();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [texteRecherche, categoryRecherche]) 
+
   return (
     <>
       <Header />
@@ -15,7 +53,9 @@ export const PageListRecipe = () => {
             <TitlePage title="Vos recettes" label="Le classeur" />
             <Input
               nativeOptions={{
-                placeholder: 'Rechercher une recette…'
+                placeholder: "Rechercher une recette…",
+                value: texteRecherche,
+                onChange: (e) => setTexteRecherche(e.target.value),
               }}
               icon={
                 <svg
@@ -35,7 +75,6 @@ export const PageListRecipe = () => {
             />
           </div>
 
-          {/* <!-- Filtres par tag --> */}
           <div className="flex flex-wrap gap-2">
             <button
               className="filter-tag text-xs font-medium px-4 py-2 rounded-full bg-(--ink) text-(--bg)"
@@ -43,13 +82,17 @@ export const PageListRecipe = () => {
             >
               Tous
             </button>
-            {Object.values(CategoryEnum).map((item, index) => (
+            {categoriesListe.map((item, index) => (
               <button
                 key={`category_${index}`}
                 className="filter-tag text-xs font-medium px-4 py-2 rounded-full border border-(--ink)/20 hover:bg-(--accent)/10"
-                data-tag={item}
+                onClick={() =>  setCategoryRecherche(
+                  categoryRecherche.includes(item.id)
+                    ? categoryRecherche.filter((cat) => cat !== item.id)
+                    : [item.id, ...categoryRecherche],
+                )}
               >
-                {item}
+                {item.nom}
               </button>
             ))}
           </div>
@@ -60,32 +103,16 @@ export const PageListRecipe = () => {
             id="recipe-grid"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            <RecipeCard
-              title="Tarte au citron meringuée"
-              duration={45}
-              description="Une meringue légère sur un fond acidulé, croustillant garanti."
-              recipeType="Dessert"
-              nbPerson={6}
-              level="Facile"
-            />
+            {recetteListe?.data.map((recette) => (
+              <RecipeCard
+                title={recette.nom}
+                duration={recette.preparationTime}
+                description={recette.description}
+                nbPerson={recette.numberPeople}
+                level={recette.difficulte}
+              />
+            ))}
 
-            <RecipeCard
-              title="Risotto aux champignons"
-              duration={35}
-              description="Crémeux, parfumé aux cèpes, à remuer avec patience."
-              recipeType="Plat"
-              nbPerson={4}
-              level="Moyen"
-            />
-
-            <RecipeCard
-              title="Buddha bowl printanier"
-              duration={20}
-              description="Légumes croquants, houmous maison et graines torréfiées."
-              recipeType="Végétarien"
-              nbPerson={2}
-              level="Facile"
-            />
           </div>
           <p
             id="empty-state"

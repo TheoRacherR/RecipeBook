@@ -3,7 +3,7 @@ import { CreateRecipeDto } from '@recipe/dto/create-recipe.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Recipe } from '@recipe/entities/recipe.entity';
 import { Like, Repository } from 'typeorm';
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 import {
   outputCreationRecipeMessage,
   outputRemoveRecipe,
@@ -14,6 +14,7 @@ import { TagService } from '@tag/tag.service';
 import { StepService } from '@step/step.service';
 import { Step } from '@step/entities/step.entity';
 import { CategoryService } from '@category/category.service';
+import { Category } from '@category/entities/category.entity';
 
 @Injectable()
 export class RecipeService {
@@ -27,17 +28,17 @@ export class RecipeService {
 
   create = async (
     createRecipeDto: CreateRecipeDto,
-  ): Promise<ReturnMessageType> => {
+  ): Promise<ReturnMessageTypeDto> => {
     const {
       category: categoryIds,
       ingredient: ingredientIds,
       ...recipeData
     } = createRecipeDto;
 
-    const recipe = await this.recipeRepository.insert({
+    const recipe = await this.recipeRepository.save({
       ...recipeData,
-      category: createRecipeDto.category?.map((id) => ({ id })),
-      ingredient: createRecipeDto.ingredient?.map((id) => ({ id })),
+      category: categoryIds?.map((id) => ({ id })),
+      ingredient: ingredientIds?.map((id) => ({ id })),
     });
 
     const tagListe: Tag[] = [];
@@ -46,7 +47,7 @@ export class RecipeService {
       for (let index = 0; index < createRecipeDto.tags.length; index++) {
         const tag = new Tag();
         tag.nom = createRecipeDto.tags[index].nom;
-        tag.recipe = recipe.identifiers[0].id;
+        tag.recipe = recipe;
         await this.tagService.create(tag);
         tagListe.push(tag);
       }
@@ -54,8 +55,9 @@ export class RecipeService {
     if (createRecipeDto.step) {
       for (let index = 0; index < createRecipeDto.step.length; index++) {
         const step = new Step();
+        step.order = createRecipeDto.step[index].order;
         step.description = createRecipeDto.step[index].description;
-        step.recipe = recipe.identifiers[0].id;
+        step.recipe = recipe;
         await this.stepService.create(step);
         stepListe.push(step);
       }
@@ -91,11 +93,19 @@ export class RecipeService {
             nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
           },
         },
+        {
+          category: {
+            nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
+          },
+        },
       ],
+      select: {
+        category: true,
+      }
     });
   };
 
-  remove = async (id: string): Promise<ReturnMessageType> => {
+  remove = async (id: string): Promise<ReturnMessageTypeDto> => {
     await this.recipeRepository.delete(id);
     return outputRemoveRecipe(id);
   };

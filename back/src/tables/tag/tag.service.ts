@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Tag } from '@tag/entities/tag.entity';
 import { Repository } from 'typeorm';
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 import { outputRemoveTag } from '@/mock/tag.mock';
 import { CreateTagDto } from '@tag/dto/create-tag.dto';
 
@@ -18,7 +18,7 @@ export class TagService {
     return creation;
   };
 
-  remove = async (id: string): Promise<ReturnMessageType> => {
+  remove = async (id: string): Promise<ReturnMessageTypeDto> => {
     await this.tagRepository.delete(id);
     return outputRemoveTag(id);
   };

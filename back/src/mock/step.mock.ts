@@ -1,8 +1,7 @@
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
-export const outputRemoveStep = ( id: string ): ReturnMessageType => {
+export const outputRemoveStep = (id: string): ReturnMessageTypeDto => {
   return {
     message: `Etape n°${id} supprimée`,
   };
 };
-

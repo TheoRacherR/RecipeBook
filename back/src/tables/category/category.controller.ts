@@ -9,7 +9,7 @@ export class CategoryController {
 
   @Get()
   @ApiOperation({ summary: 'Récupération des recettes par liste' })
-  @ApiResponse({ status: HttpStatus.OK, description: 'Succès' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeCategoryDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   async findAll (): Promise<TypeCategoryDto[]> {
     try {

@@ -21,6 +21,7 @@
       "@components/*": ["./src/components/*"],
       "@pages/*": ["./src/pages/*"],
       "@models/*": ["./src/models/*"],
+      "@config/*": ["./src/config/*"],
       "@enums/*": ["./src/enums/*"],
       "@utils/*": ["./src/utils/*"],
       "@app/*": ["./src/*"],

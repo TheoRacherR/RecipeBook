@@ -2,6 +2,7 @@ import { Controller, Param, Delete, HttpStatus, HttpException } from '@nestjs/co
 import { TagService } from '@tag/tag.service';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { outputRemoveTag } from '@/mock/tag.mock';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
 @Controller('tag')
 export class TagController {
@@ -9,7 +10,7 @@ export class TagController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Suppression d\'un tag' })
-  @ApiResponse({ status: 200, description: outputRemoveTag('uuid').message })
+  @ApiResponse({ status: 200, description: outputRemoveTag('uuid').message, type: ReturnMessageTypeDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   remove(@Param('id') id: string) {
     try {

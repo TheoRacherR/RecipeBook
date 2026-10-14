@@ -4,6 +4,7 @@ import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { outputCreationIngredientMessage, outputRemoveIngredient } from '@/mock/ingredient.mock';
 import { TypeIngredientDto } from '@ingredient/dto/type-ingredient.dto';
 import { CreateIngredientDto } from '@ingredient/dto/create-ingredient.dto';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
 @Controller('ingredient')
 export class IngredientController {
@@ -12,7 +13,7 @@ export class IngredientController {
   @Post()
   @ApiOperation({ summary: 'Création d\'un ingrédient' })
   @ApiBody({ type: CreateIngredientDto })
-  @ApiResponse({ status: HttpStatus.CREATED, description: outputCreationIngredientMessage.message })
+  @ApiResponse({ status: HttpStatus.CREATED, description: outputCreationIngredientMessage.message, type: ReturnMessageTypeDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   async create(@Body() createIngredientDto: CreateIngredientDto) {
     try {
@@ -23,13 +24,13 @@ export class IngredientController {
   }
 
 
-  @Get()
+  @Get(':text')
   @ApiOperation({ summary: 'Liste des ingrédients' })
-  @ApiResponse({ status: HttpStatus.OK, description: 'Succès' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeIngredientDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
-  async findAllByText (): Promise<TypeIngredientDto[]> {
+  async findAllByText (@Param('text') text: string): Promise<TypeIngredientDto[]> {
     try {
-      return await this.ingredientService.findAll();
+      return await this.ingredientService.findAllByText(text);
     } catch (e) {
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -37,7 +38,7 @@ export class IngredientController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Suppression d\'un ingrédient' })
-  @ApiResponse({ status: 200, description: outputRemoveIngredient('uuid').message })
+  @ApiResponse({ status: 200, description: outputRemoveIngredient('uuid').message, type: ReturnMessageTypeDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   remove(@Param('id') id: string) {
     try {

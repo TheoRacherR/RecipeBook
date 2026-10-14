@@ -53,15 +53,15 @@ export class Recipe {
   updated_at: Date;
 
   // ------------ RELATIONS ------------
-  @ManyToMany(() => Category, { eager: true })
+  @ManyToMany(() => Category, { eager: true, cascade: false })
   @JoinTable({ name: 'category_id' })
   category: Category[];
 
-  @ManyToMany(() => Ingredient, { eager: true })
+  @ManyToMany(() => Ingredient, { eager: true, cascade: false })
   @JoinTable({ name: 'ingredient_id' })
   ingredient: Ingredient[];
 
-  @OneToMany(() => Tag, (tags) => tags.recipe, { eager: true })
+  @OneToMany(() => Tag, (tags) => tags.recipe, { eager: true, cascade: ["remove"] })
   tags: Tag[];
 
   @OneToMany(() => DayCalendar, (day) => day.recipeLunch)
@@ -70,6 +70,6 @@ export class Recipe {
   @OneToMany(() => DayCalendar, (day) => day.recipeEvening)
   dayEvening: DayCalendar[];
 
-  @OneToMany(() => Step, (step) => step.recipe, { eager: true, cascade: true })
+  @OneToMany(() => Step, (step) => step.recipe, { eager: true, cascade: ['remove'] })
   step: Step[];
 }

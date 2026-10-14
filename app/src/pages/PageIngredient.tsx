@@ -6,8 +6,20 @@ import { UnityEnum } from "@enums/Unity.enum";
 import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
 import { Table } from "@components/Table";
+import { useDispatch, useSelector } from "@config/store/store";
+import { selectCategoryListeCategories } from "@config/store/slice/catgeory/categorySelectors";
+import { useEffect } from "react";
+import { recupererListeCategoriesThunk } from "@config/store/slice/catgeory/catgeoryThunks";
+import { TypeCategoryEnum } from "@config/enums/TypeCategory.enum";
 
 export const PageIngredient = () => {
+  const dispatch = useDispatch();
+  const categoriesListe = useSelector(selectCategoryListeCategories) ?? [];
+
+  useEffect(() => {
+    dispatch(recupererListeCategoriesThunk());
+  }, [])
+
   return (
     <>
       <Header />
@@ -40,12 +52,9 @@ export const PageIngredient = () => {
                 id="new-ing-category"
                 className="w-full bg-(--bg)/50 border border-(--border) rounded-full px-4 py-2 text-sm focus:border-(--accent)"
               >
-                <option>Épicerie</option>
-                <option>Fruit</option>
-                <option>Légume</option>
-                <option>Viande</option>
-                <option>Poisson</option>
-                <option>Produit laitier</option>
+                {categoriesListe.filter((categorie) => categorie.type === TypeCategoryEnum.INGREDIENT).map((categorie) => (
+                  <option>{categorie.nom}</option>
+                ))}
               </select>
             </div>
             <div className="w-full md:w-32">

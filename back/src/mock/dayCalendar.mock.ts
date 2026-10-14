@@ -1,10 +1,10 @@
-import { ReturnMessageType } from "@models/Global.model";
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
-export const outputCreationDayCalendarMessage: ReturnMessageType = {
+export const outputCreationDayCalendarMessage: ReturnMessageTypeDto = {
   message: 'DayCalendar créé',
 };
 
-export const outputUpdateDayCalendar = ( id: string ): ReturnMessageType => {
+export const outputUpdateDayCalendar = (id: string): ReturnMessageTypeDto => {
   return {
     message: `DayCalendar n°${id} modifié`,
   };

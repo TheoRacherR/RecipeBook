@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Ingredient } from '@ingredient/entities/ingredient.entity';
-import { Repository } from 'typeorm';
-import { ReturnMessageType } from '@models/Global.model';
-import { outputCreationIngredientMessage, outputRemoveIngredient } from '@/mock/ingredient.mock';
+import { Like, Repository } from 'typeorm';
+import { ReturnMessageTypeDto } from '@models/global.dto';
+import {
+  outputCreationIngredientMessage,
+  outputRemoveIngredient,
+} from '@/mock/ingredient.mock';
 import { TypeIngredientDto } from '@ingredient/dto/type-ingredient.dto';
 import { CreateIngredientDto } from '@ingredient/dto/create-ingredient.dto';
 
@@ -16,23 +19,25 @@ export class IngredientService {
 
   create = async (
     createIngredientDto: CreateIngredientDto,
-  ): Promise<ReturnMessageType> => {
+  ): Promise<ReturnMessageTypeDto> => {
     await this.ingredientRepository.insert(createIngredientDto);
     return { message: outputCreationIngredientMessage.message };
   };
 
-  findAll = async (): Promise<TypeIngredientDto[]> => {
+  findAllByText = async (text: string): Promise<TypeIngredientDto[]> => {
     return await this.ingredientRepository.find({
-      select: {
-        id: true,
-        nom: true,
-        unity: true,
-        category: true,
-      }
+      where: [
+        { nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`) },
+        {
+          category: {
+            nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
+          },
+        },
+      ],
     });
   };
 
-  remove = async (id: string): Promise<ReturnMessageType> => {
+  remove = async (id: string): Promise<ReturnMessageTypeDto> => {
     await this.ingredientRepository.delete(id);
     return outputRemoveIngredient(id);
   };

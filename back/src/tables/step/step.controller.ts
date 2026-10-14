@@ -2,6 +2,7 @@ import { Controller, Param, Delete, HttpStatus, HttpException } from '@nestjs/co
 import { StepService } from '@step/step.service';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { outputRemoveStep } from '@/mock/step.mock';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
 @Controller('step')
 export class StepController {
@@ -9,7 +10,7 @@ export class StepController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Suppression d\'une étape' })
-  @ApiResponse({ status: 200, description: outputRemoveStep('uuid').message })
+  @ApiResponse({ status: 200, description: outputRemoveStep('uuid').message, type: ReturnMessageTypeDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
   remove(@Param('id') id: string) {
     try {

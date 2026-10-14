@@ -1,12 +1,11 @@
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
-export const outputCreationIngredientMessage: ReturnMessageType = {
+export const outputCreationIngredientMessage: ReturnMessageTypeDto = {
   message: 'Ingredient créé',
 };
 
-export const outputRemoveIngredient = ( id: string ): ReturnMessageType => {
+export const outputRemoveIngredient = (id: string): ReturnMessageTypeDto => {
   return {
     message: `Ingredient n°${id} supprimée`,
   };
 };
-

@@ -1,8 +1,7 @@
-import { ReturnMessageType } from '@models/Global.model';
+import { ReturnMessageTypeDto } from '@models/global.dto';
 
-export const outputRemoveTag = ( id: string ): ReturnMessageType => {
+export const outputRemoveTag = (id: string): ReturnMessageTypeDto => {
   return {
     message: `Tag n°${id} supprimée`,
   };
 };
-

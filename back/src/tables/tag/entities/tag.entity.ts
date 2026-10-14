@@ -1,4 +1,4 @@
-import { Recipe } from "@recipe/entities/recipe.entity";
+ import { Recipe } from "@recipe/entities/recipe.entity";
 import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
