@@ -28,7 +28,7 @@ export const SectionModale = ({ title, open, onOpen }: SectionModaleProps) => {
           <path
             d="M6 12H18M12 6V18"
             stroke="#364153"
-            stroke-width="2"
+            strokeWidth="2"
             stroke-linecap="round"
             stroke-linejoin="round"
           ></path>
@@ -46,7 +46,7 @@ export const SectionModale = ({ title, open, onOpen }: SectionModaleProps) => {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#1B5C48"
-                stroke-width="2"
+                strokeWidth="2"
                 opacity="0.5"
               >
                 <circle cx="11" cy="11" r="7" />
@@ -56,7 +56,7 @@ export const SectionModale = ({ title, open, onOpen }: SectionModaleProps) => {
             className="w-full! mt-10"
           />
           <Table
-            headTable={['Nom', 'Catégorie', 'Unité']}
+            headTable={["Nom", "Catégorie", "Unité"]}
             ingredientList={[
               { title: "Farine", category: "Épicerie", unity: "g" },
               { title: "Farine", category: "Épicerie", unity: "g" },

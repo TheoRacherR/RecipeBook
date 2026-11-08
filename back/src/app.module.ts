@@ -7,6 +7,7 @@ import { CategoryModule } from '@category/category.module';
 import { DayCalendarModule } from '@day-calendar/day-calendar.module';
 import { TagModule } from '@tag/tag.module';
 import { StepModule } from '@step/step.module';
+import { IngredientRecipeModule } from './tables/ingredient-recipe/ingredient-recipe.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { StepModule } from '@step/step.module';
     DayCalendarModule,
     TagModule,
     StepModule,
+    IngredientRecipeModule,
   ],
 })
 export class AppModule {}

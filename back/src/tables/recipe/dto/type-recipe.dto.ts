@@ -7,6 +7,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { TypeStepDto } from '@step/dto/type-step.dto';
 import { TypeTagDto } from '@tag/dto/type-tag.dto';
 import { Type } from 'class-transformer';
+import { TypeIngredientRecipeDto } from '@ingredient-recipe/dto/type-ingredient-recipe.dto';
 
 export class TypeRecipeDto {
   @ApiProperty()
@@ -42,12 +43,7 @@ export class TypeRecipeDto {
   @ApiProperty()
   @IsNotEmpty()
   @IsEnum(DifficulteEnum)
-  difficulte: DifficulteEnum;
-
-  @ApiProperty()
-  @IsNotEmpty()
-  @IsEnum(UnityEnum)
-  unity: UnityEnum;
+  difficulty: DifficulteEnum;
 
   @IsNotEmpty()
   @ApiProperty({
@@ -69,12 +65,12 @@ export class TypeRecipeDto {
 
   @IsNotEmpty()
   @ApiProperty({
-    type: TypeIngredientDto,
+    type: TypeIngredientRecipeDto,
     isArray: true,
-  })  
+  })
   @ValidateNested({ each: true })
-  @Type(() => TypeIngredientDto)
-  ingredient: TypeIngredientDto[];
+  @Type(() => TypeIngredientRecipeDto)
+  ingredientRecipe: TypeIngredientRecipeDto[];
 
   @IsNotEmpty()
   @ApiProperty({

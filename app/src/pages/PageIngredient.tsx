@@ -18,7 +18,7 @@ export const PageIngredient = () => {
 
   useEffect(() => {
     dispatch(recupererListeCategoriesThunk());
-  }, [])
+  }, []);
 
   return (
     <>
@@ -52,9 +52,14 @@ export const PageIngredient = () => {
                 id="new-ing-category"
                 className="w-full bg-(--bg)/50 border border-(--border) rounded-full px-4 py-2 text-sm focus:border-(--accent)"
               >
-                {categoriesListe.filter((categorie) => categorie.type === TypeCategoryEnum.INGREDIENT).map((categorie) => (
-                  <option>{categorie.nom}</option>
-                ))}
+                {categoriesListe
+                  .filter(
+                    (categorie) =>
+                      categorie.type === TypeCategoryEnum.INGREDIENT,
+                  )
+                  .map((categorie) => (
+                    <option>{categorie.nom}</option>
+                  ))}
               </select>
             </div>
             <div className="w-full md:w-32">
@@ -69,35 +74,34 @@ export const PageIngredient = () => {
             </div>
             <Button type={ButtonTypeEnum.SECONDARY}>Ajouter</Button>
           </form>
-
         </div>
 
         <section id="recettes" className="max-w-6xl mx-auto px-6 pb-6">
           <Input
-              nativeOptions={{
-                placeholder: 'Rechercher un ingrédient…'
-              }}
-              icon={
-                <svg
-                  className="absolute left-4 top-[68%] -translate-y-1/2"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#1B5C48"
-                  stroke-width="2"
-                  opacity="0.5"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-              }
-            />
+            nativeOptions={{
+              placeholder: "Rechercher un ingrédient…",
+            }}
+            icon={
+              <svg
+                className="absolute left-4 top-[68%] -translate-y-1/2"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1B5C48"
+                strokeWidth="2"
+                opacity="0.5"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            }
+          />
         </section>
 
         <section className="max-w-6xl mx-auto px-6 pb-20">
           <Table
-            headTable={['Nom', 'Catégorie', 'Unité']}
+            headTable={["Nom", "Catégorie", "Unité"]}
             ingredientList={[
               { title: "Farine", category: "Épicerie", unity: "g" },
               { title: "Farine", category: "Épicerie", unity: "g" },

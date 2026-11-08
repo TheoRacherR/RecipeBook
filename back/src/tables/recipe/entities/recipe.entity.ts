@@ -16,6 +16,7 @@ import { DayCalendar } from '@day-calendar/entities/day-calendar.entity';
 import { Ingredient } from '@ingredient/entities/ingredient.entity';
 import { Step } from '@/tables/step/entities/step.entity';
 import { Min } from '@nestjs/class-validator';
+import { IngredientRecipe } from '@ingredient-recipe/entities/ingredient-recipe.entity';
 
 @Entity()
 export class Recipe {
@@ -41,10 +42,7 @@ export class Recipe {
   cookingTime: number;
 
   @Column({ type: 'enum', enum: DifficulteEnum })
-  difficulte: DifficulteEnum;
-
-  @Column({ type: 'enum', enum: UnityEnum })
-  unity: UnityEnum;
+  difficulty: DifficulteEnum;
 
   @CreateDateColumn()
   created_at: Date;
@@ -57,9 +55,8 @@ export class Recipe {
   @JoinTable({ name: 'category_id' })
   category: Category[];
 
-  @ManyToMany(() => Ingredient, { eager: true, cascade: false })
-  @JoinTable({ name: 'ingredient_id' })
-  ingredient: Ingredient[];
+  @OneToMany(() => IngredientRecipe, (ingredientRecipe) => ingredientRecipe.recipe, { eager: true })
+  ingredientRecipe: IngredientRecipe[];
 
   @OneToMany(() => Tag, (tags) => tags.recipe, { eager: true, cascade: ["remove"] })
   tags: Tag[];

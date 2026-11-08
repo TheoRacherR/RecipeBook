@@ -21,6 +21,7 @@
       "@utils*": ["./src/utils*"],
       "@category*": ["./src/tables/category*"],
       "@ingredient*": ["./src/tables/ingredient*"],
+      "@ingredientRecipe*": ["./src/tables/ingredient-recipe*"],
       "@day-calendar*": ["./src/tables/day-calendar*"],
       "@tag*": ["./src/tables/tag*"],
       "@recipe*": ["./src/tables/recipe*"],

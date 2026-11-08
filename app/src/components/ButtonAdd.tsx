@@ -1,22 +1,26 @@
 import { Button } from '@components/Button'
 import { ButtonShapeEnum, ButtonTypeEnum } from '@enums/Button.enum'
+import { SvgAdd } from '@components/SvgAdd'
 
-export const ButtonAdd = () => {
+interface ButtonAddProps {
+  nativeOptions?: React.DetailedHTMLProps<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    HTMLButtonElement
+  >;
+  active?: boolean;
+  disabled?: boolean;
+}
+
+export const ButtonAdd = ({ nativeOptions, active, disabled }: ButtonAddProps) => {
   return (
     <Button
-      type={ButtonTypeEnum.SECONDARY_LIGHT}
+      nativeOptions={nativeOptions}
+      type={active ? ButtonTypeEnum.SECONDARY : ButtonTypeEnum.SECONDARY_LIGHT}
       shape={ButtonShapeEnum.SQUARE}
-      className="size-8!">
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
+      className="size-8! min-w-8!"
+      disabled={disabled}
+    >
+      <SvgAdd />
     </Button>
   )
 }

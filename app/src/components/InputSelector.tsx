@@ -1,14 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import { Input } from "@components/Input";
 
 interface InputSelectorProps {
   label?: string;
   className?: string;
   classNameDiv?: string;
-  nativeOptions: React.DetailedHTMLProps<
+  nativeOptions?: React.DetailedHTMLProps<
     React.InputHTMLAttributes<HTMLInputElement>,
     HTMLInputElement
   >;
+  children?: JSX.Element[];
+  dispatchElement: (value: string) => void;
+  value: string;
+  setValue: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const InputSelector = ({
@@ -16,24 +20,32 @@ export const InputSelector = ({
   className,
   classNameDiv,
   nativeOptions,
+  children,
+  dispatchElement,
+  value,
+  setValue,
 }: InputSelectorProps) => {
-  const [listResult, setListResult] = useState<unknown[]>([]);
   const [input, setInput] = useState<boolean>(false);
 
+
   const focusInput = (value: boolean) => {
+    if (!value) {
+      const timer = setTimeout(() => {
+        setInput(value);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
     setInput(value);
   }
 
   useEffect(() => {
-    if (nativeOptions.value === "" && listResult.length > 0) {
-      // deleteList();
-    } else {
+    if (value !== "") {
       const timer = setTimeout(() => {
-        setListResult([]);
+        dispatchElement(value);
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [nativeOptions.onChange]);
+  }, [value]);
 
   return (
     <div className={`w-fit relative ${classNameDiv}`}>
@@ -42,18 +54,15 @@ export const InputSelector = ({
         className={className}
         nativeOptions={{
           ...nativeOptions,
+          value: value,
+          onChange: (e) => setValue(e.target.value ?? ''),
           onFocus: () => focusInput(true),
           onBlur: () => focusInput(false),
         }}
       />
-      {input && (
-        <div className="absolute ml-3  w-[calc(100%-1.5rem)] bg-red-600 z-100 p-2">
-          <p>fdjgfd</p>
-          <p>fdjgfd</p>
-          <p>fdjgfd</p>
-          <p>fdjgfd</p>
-          <p>fdjgfd</p>
-          <p>fdjgfd</p>
+      {input && children && children.length > 0 && (
+        <div className="absolute ml-3 mt-px w-[calc(100%-1.5rem)] bg-white border-2 border-t-0 border-(--accent)! z-100 cursor-pointer">
+          {children}
         </div>
       )}
     </div>

@@ -25,12 +25,10 @@ export const PageListRecipe = () => {
         params: { category: categoryRecherche, page: 1, size: 10 },
       }),
     );
-  }
+  };
   const rechercherListesCategories = () => {
-    dispatch(
-      recupererListeCategoriesThunk(),
-    );
-  }
+    dispatch(recupererListeCategoriesThunk());
+  };
 
   useEffect(() => {
     rechercherListesRecettes();
@@ -42,7 +40,7 @@ export const PageListRecipe = () => {
       rechercherListesRecettes();
     }, 1000);
     return () => clearTimeout(timer);
-  }, [texteRecherche, categoryRecherche]) 
+  }, [texteRecherche, categoryRecherche]);
 
   return (
     <>
@@ -65,7 +63,7 @@ export const PageListRecipe = () => {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#1B5C48"
-                  stroke-width="2"
+                  strokeWidth="2"
                   opacity="0.5"
                 >
                   <circle cx="11" cy="11" r="7" />
@@ -79,18 +77,21 @@ export const PageListRecipe = () => {
             <button
               className="filter-tag text-xs font-medium px-4 py-2 rounded-full bg-(--ink) text-(--bg)"
               data-tag="tous"
+              onClick={() => setCategoryRecherche([])}
             >
               Tous
             </button>
             {categoriesListe.map((item, index) => (
               <button
                 key={`category_${index}`}
-                className="filter-tag text-xs font-medium px-4 py-2 rounded-full border border-(--ink)/20 hover:bg-(--accent)/10"
-                onClick={() =>  setCategoryRecherche(
-                  categoryRecherche.includes(item.id)
-                    ? categoryRecherche.filter((cat) => cat !== item.id)
-                    : [item.id, ...categoryRecherche],
-                )}
+                className={`filter-tag text-xs font-medium px-4 py-2 rounded-full border border-(--ink)/20 ${categoryRecherche.includes(item.id) && " border-2 border-(--accent)!"} hover:border-2 hover:border-(--accent)!`}
+                onClick={() =>
+                  setCategoryRecherche(
+                    categoryRecherche.includes(item.id)
+                      ? categoryRecherche.filter((cat) => cat !== item.id)
+                      : [...categoryRecherche, item.id],
+                  )
+                }
               >
                 {item.nom}
               </button>
@@ -109,10 +110,9 @@ export const PageListRecipe = () => {
                 duration={recette.preparationTime}
                 description={recette.description}
                 nbPerson={recette.numberPeople}
-                level={recette.difficulte}
+                level={recette.difficulty}
               />
             ))}
-
           </div>
           <p
             id="empty-state"

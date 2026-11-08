@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Ingredient } from '@ingredient/entities/ingredient.entity';
-import { Like, Repository } from 'typeorm';
+import { Like, Repository, ILike } from 'typeorm';
 import { ReturnMessageTypeDto } from '@models/global.dto';
 import {
   outputCreationIngredientMessage,
@@ -27,14 +27,14 @@ export class IngredientService {
   findAllByText = async (text: string): Promise<TypeIngredientDto[]> => {
     return await this.ingredientRepository.find({
       where: [
-        { nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`) },
+        { nom: ILike(`%${text.toLowerCase()}%`) || ILike(`${text.toLowerCase()}%`) || ILike(`%${text.toLowerCase()}`) },
         {
           category: {
-            nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
+            nom: ILike(`%${text.toLowerCase()}%`) || ILike(`${text.toLowerCase()}%`) || ILike(`%${text.toLowerCase()}`),
           },
         },
       ],
-    });
+    }); 
   };
 
   remove = async (id: string): Promise<ReturnMessageTypeDto> => {

@@ -16,7 +16,7 @@ export const Endpoints = {
   },
   ingredient: {
     ajouterUnIngredient: () => `${BASE_URL_INGREDIENT}`,
-    recupererListeIngredient: (text: string) => `${BASE_URL_INGREDIENT}/${text}`,
+    recupererListeIngredient: (text: string) => `${BASE_URL_INGREDIENT}/recherche/${text}`,
     supprimerUnIngredient: (id: string) => `${BASE_URL_INGREDIENT}/${id}`,
   },
   recipe: {

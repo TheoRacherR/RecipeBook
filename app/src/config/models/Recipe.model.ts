@@ -1,9 +1,8 @@
-import type { IngredientType } from "@config/models/Ingredient.mode";
 import type { StepCreationType, StepType } from "@config/models/Step.model";
 import type { CategoryType } from "@config/models/Category.model";
 import type { TagType, TagCreation } from "@config/models/Tag.model";
-import type { UnityEnum } from "@config/enums/Unity.enum";
 import type { DifficulteEnum } from "@config/enums/Difficulte.enum";
+import type { IngredientRecipeCreation, IngredientRecipeType } from "@config/models/IngredientRecipe.mode";
 
 export interface AjoutRecipe {
   nom: string;
@@ -11,11 +10,10 @@ export interface AjoutRecipe {
   numberPeople: number;
   preparationTime: number;
   cookingTime: number;
-  difficulte: DifficulteEnum;
-  unity: UnityEnum;
+  difficulty: DifficulteEnum;
   category: string[];
   tags: TagCreation[];
-  ingredient: string[];
+  ingredient: IngredientRecipeCreation[];
   step: StepCreationType[];
 }
 
@@ -32,11 +30,10 @@ export interface ReponseRecipeData {
   numberPeople: number;
   preparationTime: number;
   cookingTime: number;
-  difficulte: DifficulteEnum;
-  unity: UnityEnum;
+  difficulty: DifficulteEnum;
   tags: TagType[];
   category: CategoryType[];
-  ingredient: IngredientType[];
+  ingredient: IngredientRecipeType[];
   step: StepType[];
 }
 

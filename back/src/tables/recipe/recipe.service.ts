@@ -14,7 +14,8 @@ import { TagService } from '@tag/tag.service';
 import { StepService } from '@step/step.service';
 import { Step } from '@step/entities/step.entity';
 import { CategoryService } from '@category/category.service';
-import { Category } from '@category/entities/category.entity';
+import { IngredientRecipe } from '@ingredient-recipe/entities/ingredient-recipe.entity';
+import { IngredientRecipeService } from '@ingredient-recipe/ingredient-recipe.service';
 
 @Injectable()
 export class RecipeService {
@@ -24,6 +25,7 @@ export class RecipeService {
     readonly tagService: TagService,
     readonly stepService: StepService,
     readonly categoryService: CategoryService,
+    readonly ingredientRecipeService: IngredientRecipeService,
   ) {}
 
   create = async (
@@ -31,78 +33,81 @@ export class RecipeService {
   ): Promise<ReturnMessageTypeDto> => {
     const {
       category: categoryIds,
-      ingredient: ingredientIds,
+      ingredientRecipe: ingredientRecipeDtos,
+      tags: tagDtos,
+      step: stepDtos,
       ...recipeData
     } = createRecipeDto;
 
     const recipe = await this.recipeRepository.save({
       ...recipeData,
       category: categoryIds?.map((id) => ({ id })),
-      ingredient: ingredientIds?.map((id) => ({ id })),
-    });
+    } as Partial<Recipe>);
 
-    const tagListe: Tag[] = [];
-    const stepListe: Step[] = [];
-    if (createRecipeDto.tags) {
-      for (let index = 0; index < createRecipeDto.tags.length; index++) {
-        const tag = new Tag();
-        tag.nom = createRecipeDto.tags[index].nom;
-        tag.recipe = recipe;
-        await this.tagService.create(tag);
-        tagListe.push(tag);
+    if (ingredientRecipeDtos) {
+      for (const ingredientRecipeDto of ingredientRecipeDtos) {
+        await this.ingredientRecipeService.create({
+          ...ingredientRecipeDto,
+          ingredient: ingredientRecipeDto.ingredient,
+          recipe,
+        } as any);
       }
     }
-    if (createRecipeDto.step) {
-      for (let index = 0; index < createRecipeDto.step.length; index++) {
-        const step = new Step();
-        step.order = createRecipeDto.step[index].order;
-        step.description = createRecipeDto.step[index].description;
-        step.recipe = recipe;
-        await this.stepService.create(step);
-        stepListe.push(step);
+
+    if (tagDtos) {
+      for (const tagDto of tagDtos) {
+        await this.tagService.create({
+          ...tagDto,
+          recipe,
+        } as any);
       }
     }
+
+    if (stepDtos) {
+      for (const stepDto of stepDtos) {
+        await this.stepService.create({
+          ...stepDto,
+          recipe,
+        } as any);
+      }
+    }
+
     return { message: outputCreationRecipeMessage.message };
   };
 
   findAll = async (): Promise<TypeRecipeDto[]> => {
-    return await this.recipeRepository.find({
-      select: {
-        id: true,
-        nom: true,
-        description: true,
-        numberPeople: true,
-        preparationTime: true,
-        cookingTime: true,
-        difficulte: true,
-        unity: true,
-        tags: true,
+    const recipes = await this.recipeRepository.find({
+      relations: {
         category: true,
-        ingredient: true,
+        ingredientRecipe: {
+          ingredient: true,
+        },
+        tags: true,
         step: true,
       },
     });
+
+    return recipes as unknown as TypeRecipeDto[];
   };
 
   findAllByText = async (text: string): Promise<TypeRecipeDto[]> => {
-    return await this.recipeRepository.find({
+    const recipes = await this.recipeRepository.find({
       where: [
-        { nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`) },
-        {
-          tags: {
-            nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
-          },
-        },
-        {
-          category: {
-            nom: Like(`%${text}%`) || Like(`${text}%`) || Like(`%${text}`),
-          },
-        },
+        { nom: Like(`%${text}%`) },
+        { tags: { nom: Like(`%${text}%`) } },
+        { category: { nom: Like(`%${text}%`) } },
       ],
-      select: {
+      relations: {
         category: true,
-      }
+        tags: true,
+        ingredientRecipe: {
+          ingredient: true,
+        },
+        step: true,
+      },
     });
+
+    return recipes as unknown as TypeRecipeDto[];
   };
 
   remove = async (id: string): Promise<ReturnMessageTypeDto> => {

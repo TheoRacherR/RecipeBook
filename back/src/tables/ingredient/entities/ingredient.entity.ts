@@ -1,6 +1,7 @@
 import { Category } from '@category/entities/category.entity';
 import { UnityEnum } from '@enum/Unity.enum';
-import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { IngredientRecipe } from '@ingredient-recipe/entities/ingredient-recipe.entity';
+import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
 @Entity()
 export class Ingredient {
@@ -22,4 +23,7 @@ export class Ingredient {
   // ------------ RELATIONS ------------
   @ManyToOne(() => Category, (category) => category.ingredient)
   category: Category;
+
+  @OneToMany(() => IngredientRecipe, (ingredientRecipe) => ingredientRecipe.ingredient)
+  ingredientRecipe: IngredientRecipe[];
 }

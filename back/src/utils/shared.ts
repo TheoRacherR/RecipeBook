@@ -7,9 +7,18 @@ export const resizeArrayRecipe = (array: TypeRecipeDto[], params?: ParamsRecipeD
   return array.slice((parameters.page -1) * parameters.size, parameters.page * parameters.size);
 }
 
-export const editByCategoryRecipe = (array: TypeRecipeDto[], category?: TypeCategoryDto): TypeRecipeDto[] => {
-  if (!category) {
+export const editByCategoryRecipe = (array: TypeRecipeDto[], categoriers: string[]): TypeRecipeDto[] => {
+  if (categoriers.length === 0) {
     return array;
   }
-  return array.filter((el) => el.category.includes(category));
+  let arrayReturn: TypeRecipeDto[] = [];
+  for (let recipeIndex = 0; recipeIndex < array.length; recipeIndex++) {
+    for (let categoryIndex = 0; categoryIndex < categoriers.length; categoryIndex++) {
+      if (array[recipeIndex].category.find((cat) => cat.id === categoriers[categoryIndex])) {
+        arrayReturn.push(array[recipeIndex])
+        break;
+      }
+    }    
+  }
+  return arrayReturn;
 }

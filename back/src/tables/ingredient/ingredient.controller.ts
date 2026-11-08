@@ -24,7 +24,7 @@ export class IngredientController {
   }
 
 
-  @Get(':text')
+  @Get('recherche/:text')
   @ApiOperation({ summary: 'Liste des ingrédients' })
   @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeIngredientDto })
   @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })

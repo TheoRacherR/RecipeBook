@@ -59,7 +59,7 @@ export class RecipeController {
       const allRecipes = await this.recipeService.findAll();
       return {
         params,
-        data: editByCategoryRecipe(resizeArrayRecipe(allRecipes, params)),
+        data: editByCategoryRecipe(resizeArrayRecipe(allRecipes, params), params.category),
       };
     } catch (e) {
       throw new HttpException(`Error: ${e}`, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -81,7 +81,7 @@ export class RecipeController {
       const recipies = await this.recipeService.findAllByText(text);
       return {
         params,
-        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params)),
+        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
       };
     } catch (e) {
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -100,9 +100,10 @@ export class RecipeController {
   ): Promise<ReturnDataRecipeDto> {
     try {
       const recipies = await this.recipeService.findAll();
+      console.log(recipies);
       return {
         params,
-        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params)),
+        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
       };
     } catch (e) {
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);

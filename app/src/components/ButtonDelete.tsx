@@ -1,23 +1,26 @@
-import { ButtonShapeEnum, ButtonTypeEnum } from '@enums/Button.enum'
-import { Button } from '@components/Button'
+import { ButtonShapeEnum, ButtonTypeEnum } from "@enums/Button.enum";
+import { Button } from "@components/Button";
+import { SvgDelete } from "@components/SvgDelete";
 
-export const ButtonDelete = () => {
+interface ButtonDeleteProps {
+  nativeOptions?: React.DetailedHTMLProps<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    HTMLButtonElement
+  >;
+  active?: boolean;
+  disabled?: boolean;
+}
+
+export const ButtonDelete = ({ nativeOptions, active, disabled }: ButtonDeleteProps) => {
   return (
     <Button
-      type={ButtonTypeEnum.SECONDARY_LIGHT}
+      nativeOptions={nativeOptions}
+      type={active ? ButtonTypeEnum.SECONDARY : ButtonTypeEnum.SECONDARY_LIGHT}
       shape={ButtonShapeEnum.SQUARE}
-      className="size-8!"
+      className="size-8! min-w-8!"
+      disabled={disabled}
     >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M18 6 6 18M6 6l12 12" />
-      </svg>
+      <SvgDelete />
     </Button>
-  )
-}
+  );
+};

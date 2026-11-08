@@ -4,6 +4,7 @@ import type { ReturnMessageType } from "@config/models/shared.model";
 import type { AjoutRecipe, ListeRecipe, ReponseRecipe } from "@config/models/Recipe.model";
 
 export const ajouterRecette = async (payload: AjoutRecipe): Promise<ReturnMessageType> => {
+  console.log('first')
   const response = await axiosParcours.post<ReturnMessageType>(
     Endpoints.recipe.ajouterRecette(),
     payload,

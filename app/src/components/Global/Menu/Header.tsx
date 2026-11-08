@@ -8,7 +8,7 @@ export const Header = () => {
     <header className="sticky top-0 z-30 border-b border-(--border) bg-(--bg)/90 backdrop-blur text-(--ink) font-(--sans) antialiased">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link to={path.home} className="flex items-center gap-2 font-(family-name:--serif) text-xl font-semibold tracking-tight">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" stroke-width="1.6"><path d="M12 3c-3 2-3 5-3 5s3 1 5-1 3-5 3-5-3 0-5 1z"/><path d="M12 21c-3-6 0-10 3-13"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" strokeWidth="1.6"><path d="M12 3c-3 2-3 5-3 5s3 1 5-1 3-5 3-5-3 0-5 1z"/><path d="M12 21c-3-6 0-10 3-13"/></svg>
           Recipe Book
         </Link>
         <nav className="hidden md:flex items-center gap-2 text-sm font-medium">

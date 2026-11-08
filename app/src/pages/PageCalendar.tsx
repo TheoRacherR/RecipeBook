@@ -57,7 +57,7 @@ export const PageCalendar = () => {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#1B5C48"
-                    stroke-width="2"
+                    strokeWidth="2"
                   >
                     <path d="m15 18-6-6 6-6" />
                   </svg>
@@ -82,7 +82,7 @@ export const PageCalendar = () => {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#1B5C48"
-                    stroke-width="2"
+                    strokeWidth="2"
                   >
                     <path d="m9 18 6-6-6-6" />
                   </svg>
