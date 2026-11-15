@@ -1,5 +1,8 @@
 import { QueryKeys } from "@config/constants/QueryKeys";
-import type { IngredientCreation, IngredientType } from "@config/models/Ingredient.mode";
+import type {
+  IngredientCreation,
+  IngredientType,
+} from "@config/models/Ingredient.model";
 import type { ReturnMessageType } from "@config/models/shared.model";
 import { createAppAsyncThunk } from "@config/store/createAppAsyncThunk";
 import { CustomError } from "@config/utils/customError";
@@ -8,7 +11,7 @@ import type { AxiosError } from "axios";
 import {
   ajouterUnIngredient as ajouterUnIngredientService,
   rechercheUnIngredientParTexte as rechercheUnIngredientParTexteService,
-  supprimerUnIngredient as supprimerUnIngredientService
+  supprimerUnIngredient as supprimerUnIngredientService,
 } from "@config/services/ingredient.service";
 
 export const ajouterUnIngredientThunk = createAppAsyncThunk<

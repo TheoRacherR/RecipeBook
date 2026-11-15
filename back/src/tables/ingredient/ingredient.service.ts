@@ -24,6 +24,10 @@ export class IngredientService {
     return { message: outputCreationIngredientMessage.message };
   };
 
+  findAll = async (): Promise<TypeIngredientDto[]> => {
+    return await this.ingredientRepository.find(); 
+  };
+
   findAllByText = async (text: string): Promise<TypeIngredientDto[]> => {
     return await this.ingredientRepository.find({
       where: [

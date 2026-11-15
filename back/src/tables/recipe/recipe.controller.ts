@@ -100,7 +100,6 @@ export class RecipeController {
   ): Promise<ReturnDataRecipeDto> {
     try {
       const recipies = await this.recipeService.findAll();
-      console.log(recipies);
       return {
         params,
         data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),

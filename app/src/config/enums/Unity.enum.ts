@@ -3,5 +3,7 @@ export enum UnityEnum {
   KILOGRAMME = 'kg',
   MILLILITRE = 'ml',
   LITRE = 'litre',
-  PIECE = 'pièce'
+  PIECE = 'pièce',
+  CUILLERE_SOUPE = 'c. à soupe',
+  CUILLERE_CAFE = 'c. à café',
 }

@@ -14,7 +14,7 @@ import { ButtonAdd } from "@components/ButtonAdd";
 import { DifficulteEnum } from "@config/enums/Difficulte.enum";
 import type { AjoutRecipe } from "@config/models/Recipe.model";
 import { useEffect, useState } from "react";
-import type { IngredientRecipeCreation } from "@config/models/IngredientRecipe.mode";
+import type { IngredientRecipeCreation } from "@config/models/IngredientRecipe.model";
 import { useDispatch, useSelector } from "@config/store/store";
 import { selectIngredientListeIngredientParTexte } from "@config/store/slice/ingredient/ingredientSelectors";
 import { rechercheUnIngredientParTexteThunk } from "@config/store/slice/ingredient/ingredientThunks";
@@ -49,8 +49,8 @@ export const PageNewRecipe = () => {
     { order: 1, description: "" },
   ]);
 
-  const [tagInput, setTagInput] = useState<string>('')
-  const [tagForm, setTagForm] = useState<string[]>([])
+  const [tagInput, setTagInput] = useState<string>("");
+  const [tagForm, setTagForm] = useState<string[]>([]);
 
   const schema: Yup.ObjectSchema<AjoutRecipe> = Yup.object({
     nom: Yup.string().required(),
@@ -64,7 +64,9 @@ export const PageNewRecipe = () => {
     category: Yup.array(Yup.string().required()).default([]).required(),
     tags: Yup.array()
       .of(Yup.object({ nom: Yup.string().required() }))
-      .default([]).min(1).required(),
+      .default([])
+      .min(1)
+      .required(),
     ingredient: Yup.array()
       .of(
         Yup.object({
@@ -77,7 +79,8 @@ export const PageNewRecipe = () => {
             label: Yup.string().required(),
           }),
         }).default(ingredientFormDefault),
-      ).min(1)
+      )
+      .min(1)
       .required(),
     step: Yup.array()
       .of(
@@ -89,12 +92,7 @@ export const PageNewRecipe = () => {
       .default([]),
   });
 
-  const {
-    watch,
-    register,
-    setValue,
-    handleSubmit,
-  } = useForm<AjoutRecipe>({
+  const { watch, register, setValue, handleSubmit } = useForm<AjoutRecipe>({
     resolver: yupResolver(schema),
     defaultValues: {
       numberPeople: 1,
@@ -103,15 +101,15 @@ export const PageNewRecipe = () => {
     },
   });
 
-  const nom = watch('nom');
-  const description = watch('description');
-  const numberPeople = watch('numberPeople');
-  const preparationTime = watch('preparationTime');
-  const cookingTime = watch('cookingTime');
-  const difficulty = watch('difficulty');
-  const ingredient = watch('ingredient');
-  const step = watch('step');
-  const tags = watch('tags');
+  const nom = watch("nom");
+  const description = watch("description");
+  const numberPeople = watch("numberPeople");
+  const preparationTime = watch("preparationTime");
+  const cookingTime = watch("cookingTime");
+  const difficulty = watch("difficulty");
+  const ingredient = watch("ingredient");
+  const step = watch("step");
+  const tags = watch("tags");
 
   const recupererListeIngredient = useSelector(
     selectIngredientListeIngredientParTexte,
@@ -146,31 +144,40 @@ export const PageNewRecipe = () => {
   };
 
   useEffect(() => {
-    setValue('ingredient', ingredientForm);
-    setValue('step', stepForm.filter((step) => step.description !== ''));
-    setValue('tags', tagForm.map((tag) => ({ nom: tag })));
+    setValue("ingredient", ingredientForm);
+    setValue(
+      "step",
+      stepForm.filter((step) => step.description !== ""),
+    );
+    setValue(
+      "tags",
+      tagForm.map((tag) => ({ nom: tag })),
+    );
   }, [ingredientForm, stepForm, tagForm]);
 
   const handleAddStep = () => {
-    setStepForm((prev) => ([...prev, { order: prev.length + 1, description : '' }]))
-  }
+    setStepForm((prev) => [
+      ...prev,
+      { order: prev.length + 1, description: "" },
+    ]);
+  };
   const handleDeleteStep = (orderToDelete: number) => {
-    setStepForm((prev) => prev.filter((step) => step.order !== orderToDelete))
-  }
+    setStepForm((prev) => prev.filter((step) => step.order !== orderToDelete));
+  };
 
   const handleAddTag = () => {
     setTagForm((prev) => [...prev, tagInput]);
-    setTagInput('');
-  }
+    setTagInput("");
+  };
   const handleDeleteTag = (index: number) => {
-    setTagForm([...tagForm.slice(0, index), ...tagForm.slice(index+1)])
-  }
+    setTagForm([...tagForm.slice(0, index), ...tagForm.slice(index + 1)]);
+  };
 
   const canForBeSend = () => {
-    if (!nom || nom === '') {
+    if (!nom || nom === "") {
       return false;
     }
-    if (!description || description === '') {
+    if (!description || description === "") {
       return false;
     }
     if (!numberPeople || numberPeople <= 0) {
@@ -195,16 +202,16 @@ export const PageNewRecipe = () => {
       return false;
     }
     return true;
-  }
+  };
 
   const handleSendNewRecipe = async (data: AjoutRecipe) => {
     try {
-      await dispatch(ajouterUneRecetteThunk(data)).unwrap()
+      await dispatch(ajouterUneRecetteThunk(data)).unwrap();
       return navigate(path.listRecipe);
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return (
     <>
@@ -429,9 +436,12 @@ export const PageNewRecipe = () => {
 
               <div id="step-list" className="space-y-3">
                 {stepForm.map((item, index) => (
-                  <div key={`stepForm_${index}`} className="step-row flex gap-3 items-start">
+                  <div
+                    key={`stepForm_${index}`}
+                    className="step-row flex gap-3 items-start"
+                  >
                     <span className="step-number mt-2 w-7 h-7 shrink-0 rounded-full bg-(--accent)/15 text-(--accent) text-xs font-semibold flex items-center justify-center">
-                      {index+1}
+                      {index + 1}
                     </span>
                     <textarea
                       rows={2}
@@ -444,10 +454,18 @@ export const PageNewRecipe = () => {
                         setStepForm(steps);
                       }}
                     ></textarea>
-                    {(index+1) === stepForm.length ? (
-                      <ButtonAdd active nativeOptions={{ onClick: handleAddStep }}/>
+                    {index + 1 === stepForm.length ? (
+                      <ButtonAdd
+                        active
+                        nativeOptions={{ onClick: handleAddStep }}
+                      />
                     ) : (
-                      <ButtonDelete active nativeOptions={{ onClick: () => handleDeleteStep(index+1) }}/>
+                      <ButtonDelete
+                        active
+                        nativeOptions={{
+                          onClick: () => handleDeleteStep(index + 1),
+                        }}
+                      />
                     )}
                   </div>
                 ))}
@@ -473,23 +491,30 @@ export const PageNewRecipe = () => {
                       value: tagInput,
                       onChange: (e) => {
                         setTagInput(e.target.value);
-                      }
+                      },
                     }}
                   />
                   <ButtonAdd
-                    active={tagInput !== ''}
-                    disabled={tagInput === ''}
+                    active={tagInput !== ""}
+                    disabled={tagInput === ""}
                     nativeOptions={{
-                      onClick: handleAddTag
+                      onClick: handleAddTag,
                     }}
                   />
                 </div>
                 <div className="flex gap-2 justify-left flex-wrap">
                   {tagForm.map((item, index) => (
-                    <Badge key={`tag_preview_${index}`} type={ButtonTypeEnum.NORMAL} className="h-fit!">
+                    <Badge
+                      key={`tag_preview_${index}`}
+                      type={ButtonTypeEnum.NORMAL}
+                      className="h-fit!"
+                    >
                       <span className="flex gap-1">
                         {item}
-                        <span className="h-fit my-auto cursor-pointer" onClick={() => handleDeleteTag(index)}>
+                        <span
+                          className="h-fit my-auto cursor-pointer"
+                          onClick={() => handleDeleteTag(index)}
+                        >
                           <SvgDelete />
                         </span>
                       </span>
@@ -501,12 +526,15 @@ export const PageNewRecipe = () => {
 
             <div className="pt-2 flex flex-row-reverse items-center gap-3">
               <Button
-                type={canForBeSend() ? ButtonTypeEnum.SECONDARY : ButtonTypeEnum.SECONDARY_LIGHT}
+                type={
+                  canForBeSend()
+                    ? ButtonTypeEnum.SECONDARY
+                    : ButtonTypeEnum.SECONDARY_LIGHT
+                }
                 size={ButtonSizeEnum.LARGE}
                 nativeOptions={{
-                  type: 'submit',
+                  type: "submit",
                 }}
-
                 disabled={!canForBeSend()}
               >
                 Enregistrer la recette

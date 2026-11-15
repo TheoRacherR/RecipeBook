@@ -19,7 +19,7 @@ export const Table = ({ headTable, ingredientList, itemDeletable, className }: T
       </thead>
       <tbody className="">
         {ingredientList.map((item, index) => (
-          <IngredientItem key={`ingredient_body_${index}`} title={item.title} category={item.category} unity={item.unity} deletable={itemDeletable}/>
+          <IngredientItem key={`ingredient_body_${index}`} id={item.id} title={item.title} category={item.category} deletable={itemDeletable} handleDeleteIngredient={item.handleDeleteIngredient}/>
         ))}
       </tbody>
     </table>

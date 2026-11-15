@@ -23,6 +23,17 @@ export class IngredientController {
     }
   }
 
+  @Get('recherche/')
+  @ApiOperation({ summary: 'Liste des ingrédients' })
+  @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeIngredientDto })
+  @ApiResponse({ status: HttpStatus.INTERNAL_SERVER_ERROR, description: 'Erreur' })
+  async findAll (): Promise<TypeIngredientDto[]> {
+    try {
+      return await this.ingredientService.findAll();
+    } catch (e) {
+      throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
 
   @Get('recherche/:text')
   @ApiOperation({ summary: 'Liste des ingrédients' })

@@ -1,24 +1,83 @@
+import * as Yup from "yup";
 import { Button } from "@components/Button";
 import { Input } from "@components/Input";
 import { TitlePage } from "@components/TitlePage";
 import { ButtonTypeEnum } from "@enums/Button.enum";
-import { UnityEnum } from "@enums/Unity.enum";
 import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
 import { Table } from "@components/Table";
 import { useDispatch, useSelector } from "@config/store/store";
 import { selectCategoryListeCategories } from "@config/store/slice/catgeory/categorySelectors";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { recupererListeCategoriesThunk } from "@config/store/slice/catgeory/catgeoryThunks";
 import { TypeCategoryEnum } from "@config/enums/TypeCategory.enum";
+import { ajouterUnIngredientThunk, rechercheUnIngredientParTexteThunk, supprimerUnIngredientThunk } from "@config/store/slice/ingredient/ingredientThunks";
+import type { IngredientCreation } from "@config/models/Ingredient.model";
+import type { CategoryType } from "@config/models/Category.model";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { selectIngredientListeIngredientParTexte } from "@config/store/slice/ingredient/ingredientSelectors";
 
 export const PageIngredient = () => {
   const dispatch = useDispatch();
   const categoriesListe = useSelector(selectCategoryListeCategories) ?? [];
+  const ingredientListe = useSelector(selectIngredientListeIngredientParTexte) ?? [];
+
+  const [inputRecherche, setInputRecherche] = useState<string>('');
 
   useEffect(() => {
     dispatch(recupererListeCategoriesThunk());
+    getIngredients();
   }, []);
+
+  const schema: Yup.ObjectSchema<IngredientCreation> = Yup.object({
+    nom: Yup.string().required(),
+    category: Yup.mixed<CategoryType>().optional(),
+  });
+
+  const { watch, handleSubmit, register, reset } = useForm<IngredientCreation>({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      nom: "",
+      category: undefined,
+    },
+  });
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      getIngredients();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [inputRecherche]);
+
+  const getIngredients = async () => {
+    await dispatch(rechercheUnIngredientParTexteThunk(inputRecherche));
+  }
+
+  const handleSubmitIngredient = async (data: IngredientCreation) => {
+    try {
+      const categoryFound = categoriesListe.find((category) => category.id === data.category?.toString());
+      await dispatch(ajouterUnIngredientThunk({
+        ...data,
+        category: categoryFound,
+      })).unwrap();
+      reset();
+      getIngredients();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const formCorrectToSubmit = (): boolean => {
+    return watch('nom') !== '';
+  }
+
+  const handleDeleteIngredient = async (id: string) => {
+    const response = await dispatch(supprimerUnIngredientThunk(id)).unwrap();
+    if (response) {
+      getIngredients()
+    }
+  }
 
   return (
     <>
@@ -30,17 +89,17 @@ export const PageIngredient = () => {
         <div className="max-w-6xl mx-auto px-6 py-16">
           <TitlePage title="Gérer les ingrédients" label="Le garde-manger" />
 
-          {/* <!-- Formulaire d'ajout rapide --> */}
           <form
-            id="add-ingredient-form"
+            onSubmit={handleSubmit(handleSubmitIngredient)}
             className="flex flex-col md:flex-row gap-3 md:items-end bg-(--card) border border-(--border) rounded-[28px] p-5"
           >
-            <div className="flex-1">
+            <div className="flex-3 [&>div]:w-full!">
               <Input
                 label="Nom"
                 nativeOptions={{
                   type: "text",
                   placeholder: "Ex. Farine T55",
+                  ...register('nom')
                 }}
               />
             </div>
@@ -50,29 +109,33 @@ export const PageIngredient = () => {
               </label>
               <select
                 id="new-ing-category"
-                className="w-full bg-(--bg)/50 border border-(--border) rounded-full px-4 py-2 text-sm focus:border-(--accent)"
+                className="rounded-2xl w-full bg-(--bg)/50 border border-(--border) px-4 py-2.5 text-sm focus:border-(--accent)"
+                {...register("category")}
               >
-                {categoriesListe
+                {[
+                  ...categoriesListe,
+                  {
+                    id: "",
+                    nom: "Autre",
+                    type: TypeCategoryEnum.INGREDIENT,
+                  },
+                ]
                   .filter(
                     (categorie) =>
                       categorie.type === TypeCategoryEnum.INGREDIENT,
                   )
                   .map((categorie) => (
-                    <option>{categorie.nom}</option>
+                    <option value={categorie.id}>{categorie.nom}</option>
                   ))}
               </select>
             </div>
-            <div className="w-full md:w-32">
-              <label className="block text-xs font-medium text-(--ink)/50 mb-1">
-                Unité
-              </label>
-              <select className="bg-(--bg)/50 border border-(--border) rounded-full px-3 py-2 text-sm focus:border-(--accent)">
-                {Object.values(UnityEnum).map((item) => (
-                  <option value={item}>{item}</option>
-                ))}
-              </select>
-            </div>
-            <Button type={ButtonTypeEnum.SECONDARY}>Ajouter</Button>
+            <Button
+              nativeOptions={{
+                type: "submit"
+              }}
+              disabled={!formCorrectToSubmit()}
+              type={formCorrectToSubmit() ? ButtonTypeEnum.SECONDARY : ButtonTypeEnum.SECONDARY_LIGHT}
+            >Ajouter</Button>
           </form>
         </div>
 
@@ -80,6 +143,8 @@ export const PageIngredient = () => {
           <Input
             nativeOptions={{
               placeholder: "Rechercher un ingrédient…",
+              value: inputRecherche,
+              onChange: (e) => setInputRecherche(e.target.value)
             }}
             icon={
               <svg
@@ -101,11 +166,15 @@ export const PageIngredient = () => {
 
         <section className="max-w-6xl mx-auto px-6 pb-20">
           <Table
-            headTable={["Nom", "Catégorie", "Unité"]}
-            ingredientList={[
-              { title: "Farine", category: "Épicerie", unity: "g" },
-              { title: "Farine", category: "Épicerie", unity: "g" },
-            ]}
+            headTable={["Nom", "Catégorie"]}
+            ingredientList={
+              ingredientListe.map((ingredient) => ({
+                id: ingredient.id,
+                title: ingredient.nom,
+                category: ingredient.category?.nom ?? 'Autre',
+                handleDeleteIngredient: () => handleDeleteIngredient(ingredient.id)
+              }))
+            }
             itemDeletable
           />
         </section>

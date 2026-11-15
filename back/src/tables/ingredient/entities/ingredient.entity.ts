@@ -11,9 +11,6 @@ export class Ingredient {
   @Column()
   nom: string;
 
-  @Column({ type: 'enum', enum: UnityEnum })
-  unity: UnityEnum;
-
   @CreateDateColumn()
   created_at: Date;
 
@@ -22,7 +19,7 @@ export class Ingredient {
 
   // ------------ RELATIONS ------------
   @ManyToOne(() => Category, (category) => category.ingredient)
-  category: Category;
+  category?: Category;
 
   @OneToMany(() => IngredientRecipe, (ingredientRecipe) => ingredientRecipe.ingredient)
   ingredientRecipe: IngredientRecipe[];

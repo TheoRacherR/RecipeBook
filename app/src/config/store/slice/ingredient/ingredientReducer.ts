@@ -1,8 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { ajouterUnIngredientThunk, rechercheUnIngredientParTexteThunk, supprimerUnIngredientThunk } from "@config/store/slice/ingredient/ingredientThunks";
+import {
+  ajouterUnIngredientThunk,
+  rechercheUnIngredientParTexteThunk,
+  supprimerUnIngredientThunk,
+} from "@config/store/slice/ingredient/ingredientThunks";
 import type { ReturnMessageType } from "@config/models/shared.model";
 import type { ContenuErreurAPI } from "@config/models/ErreurApi.model";
-import type { IngredientType } from "@config/models/Ingredient.mode";
+import type { IngredientType } from "@config/models/Ingredient.model";
 
 export interface IngredientState {
   messageAjout?: ReturnMessageType;
@@ -40,10 +44,13 @@ export const ingredientSlice = createSlice({
         state.listeIngredientParTexte = undefined;
         state.chargementListeIngredientParTexte = true;
       })
-      .addCase(rechercheUnIngredientParTexteThunk.fulfilled, (state, action) => {
-        state.listeIngredientParTexte = action.payload;
-        state.chargementListeIngredientParTexte = false;
-      })
+      .addCase(
+        rechercheUnIngredientParTexteThunk.fulfilled,
+        (state, action) => {
+          state.listeIngredientParTexte = action.payload;
+          state.chargementListeIngredientParTexte = false;
+        },
+      )
       .addCase(rechercheUnIngredientParTexteThunk.rejected, (state, action) => {
         state.erreur = action.payload;
         state.chargementListeIngredientParTexte = false;
@@ -57,7 +64,7 @@ export const ingredientSlice = createSlice({
       })
       .addCase(supprimerUnIngredientThunk.rejected, (state, action) => {
         state.erreur = action.payload;
-      })
+      });
   },
 });
 

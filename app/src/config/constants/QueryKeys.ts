@@ -10,6 +10,7 @@ export const QueryKeys = {
   // ingredient
   ajouterUnIngredient: 'ajouterUnIngredient',
   rechercheUnIngredientParTexte: 'rechercheUnIngredientParTexte',
+  rechercheUnIngredient: 'rechercheUnIngredient',
   supprimerUnIngredient: 'supprimerUnIngredient',
 
   // recipe
