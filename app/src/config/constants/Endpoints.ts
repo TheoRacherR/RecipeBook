@@ -11,8 +11,8 @@ export const Endpoints = {
   },
   dayCalendar: {
     ajouterUnJourCalendrier: () => `${BASE_URL_DAY_CALENDAR}`,
-    recupererUneListeJourCalendrier: (startDate: string, endDate: string) => `${BASE_URL_DAY_CALENDAR}/month/${startDate}/${endDate}`,
-    recupererUnJourCalendrier: (date: string) => `${BASE_URL_DAY_CALENDAR}/day/${date}`,
+    recupererUneListeJourCalendrier: (startDate: number, endDate: number) => `${BASE_URL_DAY_CALENDAR}/month/${startDate}/${endDate}`,
+    recupererUnJourCalendrier: (date: number) => `${BASE_URL_DAY_CALENDAR}/day/${date}`,
   },
   ingredient: {
     ajouterUnIngredient: () => `${BASE_URL_INGREDIENT}`,

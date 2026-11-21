@@ -22,7 +22,6 @@ export const rechercheUnIngredientParTexte = async (
   const response = await axiosParcours.get<IngredientType[]>(
     Endpoints.ingredient.recupererListeIngredientParTexte(texte),
   );
-  console.log(response.data);
   return response.data;
 };
 

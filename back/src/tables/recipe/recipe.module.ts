@@ -10,7 +10,7 @@ import { StepModule } from '@step/step.module';
 import { IngredientRecipeModule } from '@ingredient-recipe/ingredient-recipe.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Recipe]), CategoryModule, TagModule, DayCalendarModule, StepModule, IngredientRecipeModule],
+  imports: [TypeOrmModule.forFeature([Recipe]), CategoryModule, TagModule, StepModule, IngredientRecipeModule],
   controllers: [RecipeController],
   providers: [RecipeService],
   exports: [RecipeService],

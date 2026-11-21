@@ -1,10 +1,10 @@
-import { IsDate, IsNotEmpty, IsOptional, IsString } from '@nestjs/class-validator';
+import { IsDateString, IsNotEmpty, IsOptional, IsString } from '@nestjs/class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ObjectDayCalendarDto {
   @ApiProperty()
   @IsNotEmpty()
-  @IsDate()
+  @IsDateString()
   date: Date;
 
   @ApiProperty()

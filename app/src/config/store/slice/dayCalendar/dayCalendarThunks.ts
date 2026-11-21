@@ -1,6 +1,5 @@
 import { QueryKeys } from "@config/constants/QueryKeys";
 import type { DayCalendarCreation, ReponseDayCalendar } from "@config/models/DayCalendar.model";
-import type { ReturnMessageType } from "@config/models/shared.model";
 import {
   ajouterOuModifierUnJour as ajouterOuModifierUnJourService,
   recupererDesJoursEntreDates as recupererDesJoursEntreDatesService,
@@ -12,7 +11,7 @@ import { queryClient } from "@config/utils/queryClient";
 import type { AxiosError } from "axios";
 
 export const ajouterOuModifierUnJourThunk = createAppAsyncThunk<
-  ReturnMessageType,
+  ReponseDayCalendar,
   DayCalendarCreation
 >("dayCalendar/ajouterOuModifierUnJour", async (payload, { rejectWithValue }) => {
   try {
@@ -27,7 +26,7 @@ export const ajouterOuModifierUnJourThunk = createAppAsyncThunk<
 
 export const recupererDesJoursEntreDatesThunk = createAppAsyncThunk<
   ReponseDayCalendar[],
-  { startDate: string, endDate: string }
+  { startDate: number, endDate: number }
 >("dayCalendar/recupererDesJoursEntreDates", async ({ startDate, endDate }, { rejectWithValue }) => {
   try {
     return await queryClient.query({
@@ -41,12 +40,12 @@ export const recupererDesJoursEntreDatesThunk = createAppAsyncThunk<
 
 export const recupererDetaisJourThunk = createAppAsyncThunk<
   ReponseDayCalendar,
-  string
->("dayCalendar/recupererDetaisJour", async (id, { rejectWithValue }) => {
+  number
+>("dayCalendar/recupererDetaisJour", async (date, { rejectWithValue }) => {
   try {
     return await queryClient.query({
       queryKey: [QueryKeys.recupererDetaisJour],
-      queryFn: () => recupererDetaisJourService(id),
+      queryFn: () => recupererDetaisJourService(date),
     });
   } catch (err) {
     return rejectWithValue(CustomError.fromError(err as AxiosError));

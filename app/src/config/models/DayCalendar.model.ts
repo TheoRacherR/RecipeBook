@@ -9,6 +9,6 @@ export interface ReponseDayCalendar {
 
 export interface DayCalendarCreation {
   date: Date;
-  recipeLunchId: string;
-  recipeEveningId: string;
+  recipeLunchId?: string;
+  recipeEveningId?: string;
 }

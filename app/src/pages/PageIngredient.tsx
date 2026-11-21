@@ -11,19 +11,25 @@ import { selectCategoryListeCategories } from "@config/store/slice/catgeory/cate
 import { useEffect, useState } from "react";
 import { recupererListeCategoriesThunk } from "@config/store/slice/catgeory/catgeoryThunks";
 import { TypeCategoryEnum } from "@config/enums/TypeCategory.enum";
-import { ajouterUnIngredientThunk, rechercheUnIngredientParTexteThunk, supprimerUnIngredientThunk } from "@config/store/slice/ingredient/ingredientThunks";
+import {
+  ajouterUnIngredientThunk,
+  rechercheUnIngredientParTexteThunk,
+  supprimerUnIngredientThunk,
+} from "@config/store/slice/ingredient/ingredientThunks";
 import type { IngredientCreation } from "@config/models/Ingredient.model";
 import type { CategoryType } from "@config/models/Category.model";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { selectIngredientListeIngredientParTexte } from "@config/store/slice/ingredient/ingredientSelectors";
+import { IngredientItem } from "@components/Ingredient/IngredientItem";
 
 export const PageIngredient = () => {
   const dispatch = useDispatch();
   const categoriesListe = useSelector(selectCategoryListeCategories) ?? [];
-  const ingredientListe = useSelector(selectIngredientListeIngredientParTexte) ?? [];
+  const ingredientListe =
+    useSelector(selectIngredientListeIngredientParTexte) ?? [];
 
-  const [inputRecherche, setInputRecherche] = useState<string>('');
+  const [inputRecherche, setInputRecherche] = useState<string>("");
 
   useEffect(() => {
     dispatch(recupererListeCategoriesThunk());
@@ -52,15 +58,19 @@ export const PageIngredient = () => {
 
   const getIngredients = async () => {
     await dispatch(rechercheUnIngredientParTexteThunk(inputRecherche));
-  }
+  };
 
   const handleSubmitIngredient = async (data: IngredientCreation) => {
     try {
-      const categoryFound = categoriesListe.find((category) => category.id === data.category?.toString());
-      await dispatch(ajouterUnIngredientThunk({
-        ...data,
-        category: categoryFound,
-      })).unwrap();
+      const categoryFound = categoriesListe.find(
+        (category) => category.id === data.category?.toString(),
+      );
+      await dispatch(
+        ajouterUnIngredientThunk({
+          ...data,
+          category: categoryFound,
+        }),
+      ).unwrap();
       reset();
       getIngredients();
     } catch (error) {
@@ -69,15 +79,15 @@ export const PageIngredient = () => {
   };
 
   const formCorrectToSubmit = (): boolean => {
-    return watch('nom') !== '';
-  }
+    return watch("nom") !== "";
+  };
 
   const handleDeleteIngredient = async (id: string) => {
     const response = await dispatch(supprimerUnIngredientThunk(id)).unwrap();
     if (response) {
-      getIngredients()
+      getIngredients();
     }
-  }
+  };
 
   return (
     <>
@@ -99,7 +109,7 @@ export const PageIngredient = () => {
                 nativeOptions={{
                   type: "text",
                   placeholder: "Ex. Farine T55",
-                  ...register('nom')
+                  ...register("nom"),
                 }}
               />
             </div>
@@ -131,11 +141,17 @@ export const PageIngredient = () => {
             </div>
             <Button
               nativeOptions={{
-                type: "submit"
+                type: "submit",
               }}
               disabled={!formCorrectToSubmit()}
-              type={formCorrectToSubmit() ? ButtonTypeEnum.SECONDARY : ButtonTypeEnum.SECONDARY_LIGHT}
-            >Ajouter</Button>
+              type={
+                formCorrectToSubmit()
+                  ? ButtonTypeEnum.SECONDARY
+                  : ButtonTypeEnum.SECONDARY_LIGHT
+              }
+            >
+              Ajouter
+            </Button>
           </form>
         </div>
 
@@ -144,7 +160,7 @@ export const PageIngredient = () => {
             nativeOptions={{
               placeholder: "Rechercher un ingrédient…",
               value: inputRecherche,
-              onChange: (e) => setInputRecherche(e.target.value)
+              onChange: (e) => setInputRecherche(e.target.value),
             }}
             icon={
               <svg
@@ -167,16 +183,21 @@ export const PageIngredient = () => {
         <section className="max-w-6xl mx-auto px-6 pb-20">
           <Table
             headTable={["Nom", "Catégorie"]}
-            ingredientList={
-              ingredientListe.map((ingredient) => ({
-                id: ingredient.id,
-                title: ingredient.nom,
-                category: ingredient.category?.nom ?? 'Autre',
-                handleDeleteIngredient: () => handleDeleteIngredient(ingredient.id)
-              }))
-            }
             itemDeletable
-          />
+          >
+            <>
+              {ingredientListe.map((ingredient, index) => (
+                <IngredientItem
+                  key={`ingredient_ingredient_${index}`}
+                  id={ingredient.id}
+                  title={ingredient.nom}
+                  category={ingredient.category?.nom ?? "Autre"}
+                  deletable
+                  handleDeleteIngredient={() => handleDeleteIngredient(ingredient.id)}
+                />
+              ))}
+            </>
+          </Table>
         </section>
       </main>
       <Footer />

@@ -75,6 +75,13 @@ export class RecipeService {
     return { message: outputCreationRecipeMessage.message };
   };
 
+  findOneById = async (id: string | undefined): Promise<TypeRecipeDto | null> => {
+    if (id) {
+      return await this.recipeRepository.findOneBy({ id });
+    }
+    return null;
+  }
+
   findAll = async (): Promise<TypeRecipeDto[]> => {
     const recipes = await this.recipeRepository.find({
       relations: {

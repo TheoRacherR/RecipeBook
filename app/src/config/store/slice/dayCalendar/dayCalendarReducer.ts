@@ -5,11 +5,9 @@ import {
   recupererDesJoursEntreDatesThunk,
   recupererDetaisJourThunk,
 } from "@config/store/slice/dayCalendar/dayCalendarThunks";
-import type { ReturnMessageType } from "@config/models/shared.model";
 import type { ContenuErreurAPI } from "@config/models/ErreurApi.model";
 
 export interface DayCalendarState {
-  messageAjout?: ReturnMessageType;
   listeJoursEntreDates?: ReponseDayCalendar[];
   chargementListeJoursEntreDates: boolean;
   jourUnique?: ReponseDayCalendar;
@@ -18,7 +16,6 @@ export interface DayCalendarState {
 }
 
 const initState: DayCalendarState = {
-  messageAjout: undefined,
   listeJoursEntreDates: undefined,
   chargementListeJoursEntreDates: false,
   jourUnique: undefined,
@@ -33,10 +30,10 @@ export const daycalendarSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(ajouterOuModifierUnJourThunk.pending, (state) => {
-        state.messageAjout = undefined;
+        state.erreur = undefined;
       })
       .addCase(ajouterOuModifierUnJourThunk.fulfilled, (state, action) => {
-        state.messageAjout = action.payload;
+        state.jourUnique = action.payload;
       })
       .addCase(ajouterOuModifierUnJourThunk.rejected, (state, action) => {
         state.erreur = action.payload;

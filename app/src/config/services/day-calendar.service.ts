@@ -4,6 +4,9 @@ import type { ReturnMessageType } from "@config/models/shared.model";
 import { axiosParcours } from "@config/utils/axios.config";
 
 export const ajouterOuModifierUnJour = async (payload: DayCalendarCreation): Promise<ReturnMessageType> => {
+  if (!payload.recipeEveningId && !payload.recipeLunchId) {
+    throw new Error('Aucune recette renseingé')
+  }
   const response = await axiosParcours.post<ReturnMessageType>(
     Endpoints.dayCalendar.ajouterUnJourCalendrier(),
     payload,
@@ -11,7 +14,7 @@ export const ajouterOuModifierUnJour = async (payload: DayCalendarCreation): Pro
   return response.data;
 };
 
-export const recupererDesJoursEntreDates = async (startDate: string, endDate: string): Promise<ReponseDayCalendar[]> => {
+export const recupererDesJoursEntreDates = async (startDate: number, endDate: number): Promise<ReponseDayCalendar[]> => {
   const response = await axiosParcours.get<ReponseDayCalendar[]>(
     Endpoints.dayCalendar.recupererUneListeJourCalendrier(startDate, endDate),
   );
@@ -19,10 +22,10 @@ export const recupererDesJoursEntreDates = async (startDate: string, endDate: st
 };
 
 export const recupererDetaisJour = async (
-  id: string,
+  date: number,
 ): Promise<ReponseDayCalendar> => {
   const response = await axiosParcours.get<ReponseDayCalendar>(
-    Endpoints.dayCalendar.recupererUnJourCalendrier(id),
+    Endpoints.dayCalendar.recupererUnJourCalendrier(date),
   );
   return response.data;
 };

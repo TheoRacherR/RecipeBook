@@ -17,8 +17,8 @@ export class DayCalendar {
 
   // ------------ RELATIONS ------------
   @ManyToOne(() => Recipe, (recipeLunch) => recipeLunch.dayLunch, { eager: true })
-  recipeLunch: Recipe;
+  recipeLunch?: Recipe;
 
   @ManyToOne(() => Recipe, (recipeEvening) => recipeEvening.dayEvening, { eager: true })
-  recipeEvening: Recipe;
+  recipeEvening?: Recipe;
 }

@@ -1,13 +1,13 @@
-import { IngredientItem, type IngredientItemProps } from "@components/Ingredient/IngredientItem";
+import type { JSX } from "react/jsx-runtime";
 
 interface TableProps {
   headTable: string[];
-  ingredientList: IngredientItemProps[];
   className?: string;
   itemDeletable?: boolean;
+  children: JSX.Element
 }
 
-export const Table = ({ headTable, ingredientList, itemDeletable, className }: TableProps) => {
+export const Table = ({ headTable, className, children }: TableProps) => {
   return (
     <table className={`bg-(--card) w-full rounded-2xl divide-y divide-(--border) overflow-hidden ${className ?? ''}`}>
       <thead>
@@ -17,10 +17,8 @@ export const Table = ({ headTable, ingredientList, itemDeletable, className }: T
           ))}
         </tr>
       </thead>
-      <tbody className="">
-        {ingredientList.map((item, index) => (
-          <IngredientItem key={`ingredient_body_${index}`} id={item.id} title={item.title} category={item.category} deletable={itemDeletable} handleDeleteIngredient={item.handleDeleteIngredient}/>
-        ))}
+      <tbody>
+        {children}
       </tbody>
     </table>
   )

@@ -11,8 +11,12 @@ import { Header } from "@components/Global/Menu/Header";
 import { Footer } from "@components/Global/Footer/Footer";
 import { Modale } from "@components/Modale";
 import { ModaleCalendar } from "@components/Calendar/ModaleCalendar";
+import { useDispatch, useSelector } from "@config/store/store";
+import { recupererDesJoursEntreDatesThunk, recupererDetaisJourThunk } from "@config/store/slice/dayCalendar/dayCalendarThunks";
+import { selectDayCalendarListeJoursEntreDates, selectDayCalendarJourUnique } from "@config/store/slice/dayCalendar/dayCalendarSelectors";
 
 export const PageCalendar = () => {
+  const dispatch = useDispatch();
   const [dateSelected, setDateSelected] = useState<Date>(new Date());
   const [cells, setCells] = useState<DayInterface[]>(
     getCalendarDays(new Date()),
@@ -20,14 +24,28 @@ export const PageCalendar = () => {
 
   const [cellSelected, setCellSelected] = useState<Date | null>(null);
 
+  const dayDetails = useSelector(selectDayCalendarJourUnique);
+  const dayMoisDetails = useSelector(selectDayCalendarListeJoursEntreDates);
+
   const changeCells = (currentDate: Date, monthGap: number) => {
     setDateSelected(addMonth(currentDate, monthGap));
     setCells(getCalendarDays(addMonth(currentDate, monthGap)));
+    dispatch(recupererDesJoursEntreDatesThunk({ startDate: getCalendarDays(addMonth(currentDate, monthGap))[0].date.getTime(), endDate: getCalendarDays(addMonth(currentDate, monthGap))[getCalendarDays(addMonth(currentDate, monthGap)).length-1].date.getTime()}))
   };
 
   useEffect(() => {
     document.getElementsByTagName("body")[0].style.overflow = "hidden";
+    dispatch(recupererDesJoursEntreDatesThunk({ startDate: cells[0].date.getTime(), endDate: cells[cells.length-1].date.getTime()}))
   }, []);
+
+  useEffect(() => {
+    document.getElementsByTagName("body")[0].style.overflow = "hidden";
+    dispatch(recupererDesJoursEntreDatesThunk({ startDate: cells[0].date.getTime(), endDate: cells[cells.length-1].date.getTime()}))
+  }, [cellSelected]);
+
+  const getDayCalendar = async (date: Date) => {
+    await dispatch(recupererDetaisJourThunk(date.getTime()))
+  }
 
   return (
     <>
@@ -119,20 +137,37 @@ export const PageCalendar = () => {
                   number={item.date.getDate()}
                   selected={item.selected}
                   transparent={item.transparent}
-                  onClick={() => setCellSelected(item.date)}
+                  onClick={() => {
+                    console.log(new Date(item.date).getTime());
+                    setCellSelected(item.date);
+                    getDayCalendar(item.date);
+                  }}
                 >
                   <>
-                    {item.recipes &&
-                      item.recipes.map((itemRecipe, indexRecipe) => (
+                    {!!dayMoisDetails && dayMoisDetails.filter((day) => new Date(day.date).toLocaleDateString() === item.date.toLocaleDateString()).map((day) => (
+                      <>
+                      {!!day.recipeLunch && (
                         <CardRecipeCalendar
-                          link={"#"}
-                          key={`recipe_calendar_${indexRecipe}`}
-                          selected={item.selected}
-                          transparent={item.transparent}
-                        >
-                          {itemRecipe.title}
-                        </CardRecipeCalendar>
-                      ))}
+                            link={"#"}
+                            key={`recipe_calendar_lunch_${item.date}`}
+                            selected={item.selected}
+                            transparent={item.transparent}
+                          >
+                            {`${day.recipeLunch.nom ?? ''}`}
+                          </CardRecipeCalendar>
+                      )}
+                      {!!day.recipeEvening && (
+                        <CardRecipeCalendar
+                            link={"#"}
+                            key={`recipe_calendar_evening_${item.date}`}
+                            selected={item.selected}
+                            transparent={item.transparent}
+                          >
+                            {`${day.recipeEvening.nom ?? ''}`}
+                          </CardRecipeCalendar>
+                      )}
+                      </>
+                    ))}
                   </>
                 </DayCell>
               ))}
@@ -146,7 +181,7 @@ export const PageCalendar = () => {
           title={`Repas du ${cellSelected.toLocaleDateString("fr", { day: "numeric" })} ${cellSelected.toLocaleDateString("fr", { month: "long" })} ${cellSelected.toLocaleDateString("fr", { year: "numeric" })}`}
           onClose={() => setCellSelected(null)}
         >
-          <ModaleCalendar date={cellSelected} />
+          <ModaleCalendar date={cellSelected} dayDetails={dayDetails} />
         </Modale>
       )}
 

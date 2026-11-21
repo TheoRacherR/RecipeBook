@@ -25,7 +25,7 @@ export class DayCalendarController {
   @ApiResponse({
     status: HttpStatus.CREATED,
     description: outputCreationDayCalendarMessage.message,
-    type: TypeDayCalendarDto
+    type: TypeDayCalendarDto,
   })
   @ApiResponse({
     status: HttpStatus.INTERNAL_SERVER_ERROR,
@@ -33,29 +33,39 @@ export class DayCalendarController {
   })
   async create(@Body() objectDayCalendarDto: ObjectDayCalendarDto) {
     try {
-      const search = await this.dayCalendarService.findOneByDate(
-        objectDayCalendarDto.date,
+      const dayFound = await this.dayCalendarService.findOneByDate(
+        new Date(objectDayCalendarDto.date).getTime(),
       );
-      if (search) {
-        return this.dayCalendarService.update(search.id, objectDayCalendarDto);
+      console.log('first');
+      if (dayFound) {
+        return this.dayCalendarService.update(
+          dayFound.id,
+          objectDayCalendarDto,
+        );
       } else {
+        console.log('second');
         return this.dayCalendarService.create(objectDayCalendarDto);
       }
     } catch (e) {
+      console.log(e);
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 
   @Get('/month/:startDate/:endDate')
   @ApiOperation({ summary: 'Récupération des jours entre 2 dates' })
-  @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeDayCalendarDto })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'Succès',
+    type: TypeDayCalendarDto,
+  })
   @ApiResponse({
     status: HttpStatus.INTERNAL_SERVER_ERROR,
     description: 'Erreur',
   })
   async findAllBetweenDates(
-    @Param('startDate') startDate: Date,
-    @Param('endDate') endDate: Date,
+    @Param('startDate') startDate: number,
+    @Param('endDate') endDate: number,
   ): Promise<TypeDayCalendarDto[]> {
     try {
       return await this.dayCalendarService.findAllByDate({
@@ -69,19 +79,29 @@ export class DayCalendarController {
 
   @Get('/day/:date')
   @ApiOperation({ summary: "Récupération d'un jour du calendrier" })
-  @ApiResponse({ status: HttpStatus.OK, description: 'Succès', type: TypeDayCalendarDto })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'Succès',
+    type: TypeDayCalendarDto,
+  })
   @ApiResponse({
     status: HttpStatus.INTERNAL_SERVER_ERROR,
     description: 'Erreur',
   })
-  async findDay(@Param('date') date: Date): Promise<TypeDayCalendarDto> {
+  async findDay(@Param('date') date: number): Promise<TypeDayCalendarDto> {
     try {
       const response = await this.dayCalendarService.findOneByDate(date);
       if (!response) {
-        throw ('error');
+        throw new HttpException('error, not found', HttpStatus.NOT_FOUND);
       }
       return response;
     } catch (e) {
+      if (
+        e instanceof HttpException &&
+        e.getStatus() === HttpStatus.NOT_FOUND
+      ) {
+        throw new HttpException('Error, not found', HttpStatus.NOT_FOUND);
+      }
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
