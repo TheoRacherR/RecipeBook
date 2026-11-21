@@ -58,7 +58,10 @@ export class RecipeController {
     try {
       const allRecipes = await this.recipeService.findAll();
       return {
-        params,
+        params: {
+          ...params,
+          totalLength: allRecipes.length,
+        },
         data: editByCategoryRecipe(resizeArrayRecipe(allRecipes, params), params.category),
       };
     } catch (e) {
@@ -80,7 +83,10 @@ export class RecipeController {
     try {
       const recipies = await this.recipeService.findAllByText(text);
       return {
-        params,
+        params: {
+          ...params,
+          totalLength: recipies.length,
+        },
         data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
       };
     } catch (e) {
@@ -101,7 +107,10 @@ export class RecipeController {
     try {
       const recipies = await this.recipeService.findAll();
       return {
-        params,
+        params: {
+          ...params,
+          totalLength: recipies.length,
+        },
         data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
       };
     } catch (e) {

@@ -19,4 +19,9 @@ export class ParamsRecipeDto {
   @IsNumber()
   @Min(10)
   size: number;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNumber()
+  totalLength: number;
 }

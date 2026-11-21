@@ -9,6 +9,8 @@ import { recupererRecettesParTexteThunk } from "@config/store/slice/recipe/recip
 import { useEffect, useState } from "react";
 import { selectCategoryListeCategories } from "@config/store/slice/catgeory/categorySelectors";
 import { recupererListeCategoriesThunk } from "@config/store/slice/catgeory/catgeoryThunks";
+import { ButtonPagination } from "@components/ButtonPagination";
+import type { ListeRecipe } from "@config/models/Recipe.model";
 
 export const PageListRecipe = () => {
   const dispatch = useDispatch();
@@ -18,11 +20,11 @@ export const PageListRecipe = () => {
   const [texteRecherche, setTexteRecherche] = useState<string>("");
   const [categoryRecherche, setCategoryRecherche] = useState<string[]>([]);
 
-  const rechercherListesRecettes = () => {
+  const rechercherListesRecettes = (params?: ListeRecipe) => {
     dispatch(
       recupererRecettesParTexteThunk({
         texte: texteRecherche ?? "",
-        params: { category: categoryRecherche, page: 1, size: 10 },
+        params: params ?? { category: categoryRecherche, page: 1, size: 12 },
       }),
     );
   };
@@ -32,7 +34,7 @@ export const PageListRecipe = () => {
 
   useEffect(() => {
     rechercherListesRecettes();
-    rechercherListesCategories(); //TODO
+    rechercherListesCategories();
   }, []);
 
   useEffect(() => {
@@ -120,6 +122,61 @@ export const PageListRecipe = () => {
           >
             Aucune recette ne correspond à votre recherche.
           </p>
+        </section>
+
+        <section className="max-w-6xl mx-auto px-6 pb-20">
+          <nav id="pagination" className="flex items-center justify-center gap-2 flex-wrap" aria-label="Pagination">
+            {recetteListe && recetteListe.data.length >= 1 && (
+              <>
+                {recetteListe.params.page === 1 ? (
+                  <ButtonPagination
+                    className={'opacity-30 cursor-not-allowed'}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" stroke-width="2">
+                      <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                  </ButtonPagination>
+                ) : (
+                  <ButtonPagination
+                    className={'hover:bg-accent/10 hover:border-accent'}
+                    onClick={() => rechercherListesRecettes({ category: categoryRecherche, page: recetteListe.params.page - 1, size: recetteListe.params.size })}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" stroke-width="2">
+                      <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                  </ButtonPagination>
+                )}
+
+                {Array(Math.ceil(recetteListe.params.totalLength / recetteListe.params.size)).fill('filled').map((_, index) => (
+                  <ButtonPagination
+                    className={recetteListe.params.page === (index + 1) ? 'bg-[--accent] text-white' : 'hover:bg-[--accent]/10 hover:border-[--accent]'}
+                    onClick={() => recetteListe.params.page === index + 1 ? {} : rechercherListesRecettes({ category: categoryRecherche, page: index+1, size: recetteListe.params.size })}
+                  >
+                    {(index + 1).toString()}
+                  </ButtonPagination>
+                ))}
+
+                {Math.ceil(recetteListe.params.totalLength / recetteListe.params.size) === recetteListe.params.page ? (
+                  <ButtonPagination
+                    className={'opacity-30 cursor-not-allowed'}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" stroke-width="2">
+                      <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                  </ButtonPagination>
+                ) : (
+                  <ButtonPagination
+                    className={'hover:bg-accent/10 hover:border-accent'}
+                    onClick={() => rechercherListesRecettes({ category: categoryRecherche, page: recetteListe.params.page + 1, size: recetteListe.params.size })}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B5C48" stroke-width="2">
+                      <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                  </ButtonPagination>
+                )}
+              </>
+            )}
+          </nav>
         </section>
       </main>
       <Footer />

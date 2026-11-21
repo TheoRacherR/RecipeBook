@@ -45,5 +45,6 @@ export interface ReponseRecipe {
   params: {
     page: number;
     size: number;
+    totalLength: number;
   };
 }
