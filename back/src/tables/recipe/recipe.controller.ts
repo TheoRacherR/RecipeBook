@@ -57,12 +57,14 @@ export class RecipeController {
   ): Promise<ReturnDataRecipeDto> {
     try {
       const allRecipes = await this.recipeService.findAll();
+      const recipiesFormatedByCategory = editByCategoryRecipe(allRecipes, params.category);
+      const recipesResized = resizeArrayRecipe(recipiesFormatedByCategory, params);
       return {
         params: {
           ...params,
-          totalLength: allRecipes.length,
+          totalLength: recipiesFormatedByCategory.length,
         },
-        data: editByCategoryRecipe(resizeArrayRecipe(allRecipes, params), params.category),
+        data: recipesResized,
       };
     } catch (e) {
       throw new HttpException(`Error: ${e}`, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -82,12 +84,14 @@ export class RecipeController {
   ): Promise<ReturnDataRecipeDto> {
     try {
       const recipies = await this.recipeService.findAllByText(text);
+      const recipiesFormatedByCategory = editByCategoryRecipe(recipies, params.category);
+      const recipesResized = resizeArrayRecipe(recipiesFormatedByCategory, params);
       return {
         params: {
           ...params,
-          totalLength: recipies.length,
+          totalLength: recipiesFormatedByCategory.length,
         },
-        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
+        data: recipesResized,
       };
     } catch (e) {
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -106,12 +110,14 @@ export class RecipeController {
   ): Promise<ReturnDataRecipeDto> {
     try {
       const recipies = await this.recipeService.findAll();
+      const recipiesFormatedByCategory = editByCategoryRecipe(recipies, params.category);
+      const recipesResized = resizeArrayRecipe(recipiesFormatedByCategory, params);
       return {
         params: {
           ...params,
-          totalLength: recipies.length,
+          totalLength: recipiesFormatedByCategory.length,
         },
-        data: editByCategoryRecipe(resizeArrayRecipe(recipies, params), params.category),
+        data: recipesResized,
       };
     } catch (e) {
       throw new HttpException(`Error`, HttpStatus.INTERNAL_SERVER_ERROR);

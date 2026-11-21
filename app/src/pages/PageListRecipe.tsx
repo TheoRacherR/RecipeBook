@@ -86,7 +86,7 @@ export const PageListRecipe = () => {
             {categoriesListe.map((item, index) => (
               <button
                 key={`category_${index}`}
-                className={`filter-tag text-xs font-medium px-4 py-2 rounded-full border border-(--ink)/20 ${categoryRecherche.includes(item.id) && " border-2 border-(--accent)!"} hover:border-2 hover:border-(--accent)!`}
+                className={`filter-tag text-xs font-medium px-4 py-2 rounded-full border-(--ink)/20 border-2 ${categoryRecherche.includes(item.id) && " border-(--accent)!"} hover:border-(--accent)!`}
                 onClick={() =>
                   setCategoryRecherche(
                     categoryRecherche.includes(item.id)
